@@ -1,0 +1,85 @@
+---
+import Legal from '../layouts/Legal.astro';
+---
+
+<Legal
+  title="Política de cookies · New Life"
+  description="Qué cookies y almacenamiento usa newlifesalud.com: solo almacenamiento técnico y, si lo aceptas, el calendario de Google. Analítica sin cookies."
+  path="/cookies"
+  heading="Política de cookies"
+>
+  <p>
+    Las cookies son pequeños archivos que una web guarda en tu navegador. Esta web usa muy pocas y
+    solo carga contenido de terceros si lo aceptas.
+  </p>
+
+  <h2>1. Qué usamos</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Nombre</th>
+          <th scope="col">Tipo y titular</th>
+          <th scope="col">Para qué</th>
+          <th scope="col">Duración</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <code>nl_consent</code>
+          </td>
+          <td>Almacenamiento local técnico, propio</td>
+          <td>Recordar si aceptaste o rechazaste el contenido de terceros.</td>
+          <td>12 meses</td>
+        </tr>
+        <tr>
+          <td>
+            <code>nl_calendario</code>
+          </td>
+          <td>Almacenamiento local técnico, propio</td>
+          <td>Recordar que pediste cargar el calendario.</td>
+          <td>Hasta que lo borres o rechaces las cookies</td>
+        </tr>
+        <tr>
+          <td>
+            Cookies de Google (p. ej. <code>NID</code>)
+          </td>
+          <td>Terceros: Google</td>
+          <td>
+            Se pueden instalar al cargar el calendario de reservas, que es de Google. Solo si
+            aceptas o pulsas «Cargar calendario».
+          </td>
+          <td>
+            Según Google (hasta 6 meses en el caso de <code>NID</code>)
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>2. Medición sin cookies</h2>
+  <p>
+    Usamos Vercel Web Analytics y Speed Insights para conocer de forma agregada cuántas visitas hay
+    y cómo de rápida va la web. <strong>No usan cookies</strong> ni guardan datos que te
+    identifiquen. No usamos Google Analytics, Meta Pixel ni ninguna otra herramienta publicitaria.
+  </p>
+
+  <h2 id="configurar">3. Cómo cambiar tu elección</h2>
+  <p>
+    Puedes cambiar tu elección cuando quieras desde
+    <a href="/cookies#configurar" data-open-cookie-settings>
+      Configurar cookies
+    </a>{' '}
+    (también está en el pie de la página). Si rechazas, el calendario deja de cargarse; podrás
+    seguir reservando desde el enlace «Abrir en Google Calendar».
+  </p>
+  <p>
+    También puedes borrar o bloquear las cookies desde la configuración de tu navegador. Las de
+    Google se gestionan en{' '}
+    <a href="https://policies.google.com/technologies/cookies?hl=es" rel="noopener noreferrer">
+      su política de cookies
+    </a>
+    .
+  </p>
+</Legal>

@@ -1,0 +1,154 @@
+---
+import Legal from '../layouts/Legal.astro';
+import TitularData from '../components/TitularData.astro';
+import { CONFIG } from '../config';
+const L = CONFIG.legal;
+---
+
+<Legal
+  title="Política de privacidad · New Life"
+  description="Cómo trata New Life tus datos personales, incluidos los datos de salud que puedas compartir: finalidades, legitimación, destinatarios, conservación y derechos."
+  path="/privacidad"
+  heading="Política de privacidad"
+>
+  <p>
+    Esta política explica cómo tratamos tus datos personales cuando visitas esta web, reservas la
+    primera llamada o nos escribes. Cumple el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica
+    3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).
+  </p>
+
+  <h2>1. Responsable del tratamiento</h2>
+  <TitularData />
+
+  <h2>2. Qué datos tratamos</h2>
+  <p>
+    <strong>Esta web no tiene formularios ni base de datos propia.</strong> Solo tratamos datos en
+    estos casos:
+  </p>
+  <ul>
+    <li>
+      <strong>Reserva de la primera llamada.</strong> Se hace en la agenda de Google Calendar. Al
+      reservar, Google nos facilita los datos que tú introduces (normalmente nombre, correo y, si lo
+      indicas, teléfono o un comentario) y la fecha y hora elegidas.
+    </li>
+    <li>
+      <strong>Contacto por correo, teléfono o WhatsApp.</strong> Tratamos los datos que nos
+      facilites en el mensaje o la llamada.
+    </li>
+    <li>
+      <strong>La primera llamada y, si lo contratas, el programa.</strong> Es posible que nos
+      cuentes información sobre tus hábitos, consumos o tu estado físico o emocional.
+      <strong>Esos son datos de salud</strong> (categoría especial del artículo 9 del RGPD). Solo
+      los tratamos si tú decides compartirlos, con tu consentimiento explícito, y únicamente para
+      acompañarte.
+    </li>
+    <li>
+      <strong>Navegación.</strong> Vercel, que aloja la web, registra datos técnicos (como la
+      dirección IP) por seguridad. La medición de visitas (Vercel Web Analytics y Speed Insights) es
+      agregada, sin cookies y sin identificarte.
+    </li>
+  </ul>
+
+  <h2>3. Para qué los usamos</h2>
+  <ul>
+    <li>Gestionar la reserva y hacer la primera llamada.</li>
+    <li>Responder a tus mensajes.</li>
+    <li>Prestarte el programa, si decides contratarlo.</li>
+    <li>Orientar a tus familiares, solo si tú lo quieres y lo autorizas.</li>
+    <li>Mantener la web segura y conocer de forma agregada cómo se usa.</li>
+  </ul>
+  <p>No tomamos decisiones automatizadas ni elaboramos perfiles sobre ti.</p>
+
+  <h2>4. Legitimación</h2>
+  <ul>
+    <li>
+      <strong>Medidas precontractuales a petición tuya</strong> (art. 6.1.b RGPD): la reserva y la
+      primera llamada.
+    </li>
+    <li>
+      <strong>Consentimiento explícito</strong> (art. 6.1.a y 9.2.a RGPD) para los datos de salud
+      que compartas y para hablar con tus familiares.
+    </li>
+    <li>
+      <strong>Ejecución del contrato</strong> (art. 6.1.b RGPD) si contratas el programa.
+    </li>
+    <li>
+      <strong>Interés legítimo</strong> (art. 6.1.f RGPD) en la seguridad de la web y en la medición
+      agregada y anónima de visitas.
+    </li>
+  </ul>
+  <p>
+    Puedes retirar tu consentimiento en cualquier momento, sin que afecte a la licitud del
+    tratamiento anterior.
+  </p>
+
+  <h2>5. Confidencialidad</h2>
+  <p>
+    Tratamos con total confidencialidad lo que nos cuentas. Solo accede a tu información quien te
+    acompaña y, si el programa lo requiere y tú lo aceptas, el apoyo profesional que participe en tu
+    plan, sujeto también al deber de confidencialidad.
+  </p>
+
+  <h2>6. Encargados del tratamiento y destinatarios</h2>
+  <p>No vendemos tus datos. Los tratan, por cuenta nuestra, estos proveedores:</p>
+  <ul>
+    <li>
+      <strong>Google</strong> (Google Calendar y Gmail): la agenda de reservas y el correo. Cuando
+      reservas, Google actúa como encargado del tratamiento. Además, al cargar el calendario en la
+      web Google puede usar cookies propias (ver la <a href="/cookies">política de cookies</a>).
+    </li>
+    <li>
+      <strong>Vercel Inc.</strong>: alojamiento de la web y analítica agregada sin cookies (Vercel
+      Web Analytics y Speed Insights).
+    </li>
+    <li>
+      <strong>WhatsApp (Meta)</strong>: solo si decides escribirnos por WhatsApp, con sus propias
+      condiciones.
+    </li>
+  </ul>
+  <p>Fuera de estos casos, solo comunicaremos datos cuando lo exija la ley.</p>
+
+  <h2>7. Transferencias internacionales</h2>
+  <p>
+    Google y Vercel pueden tratar datos en Estados Unidos. Estas transferencias se amparan en el
+    Marco de Privacidad de Datos UE-EE. UU. (Data Privacy Framework), al que están adheridos, o en
+    las cláusulas contractuales tipo de la Comisión Europea.
+  </p>
+
+  <h2>8. Cuánto tiempo los conservamos</h2>
+  <ul>
+    <li>
+      Si no llegas a contratar, como máximo 12 meses desde el último contacto. Después los borramos.
+    </li>
+    <li>
+      Si contratas, mientras dure el programa y, después, durante los plazos legales que
+      correspondan.
+    </li>
+  </ul>
+
+  <h2>9. Tus derechos</h2>
+  <p>
+    Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del
+    tratamiento y portabilidad, y retirar tu consentimiento, escribiendo a
+    <a href={`mailto:${L.email}`}>{L.email}</a> o por correo postal a {L.titular}, {L.domicilio}.
+  </p>
+  <p>
+    Si crees que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española de
+    Protección de Datos en{' '}
+    <a href="https://www.aepd.es" rel="noopener noreferrer">
+      www.aepd.es
+    </a>
+    .
+  </p>
+
+  <h2>10. Seguridad</h2>
+  <p>
+    Aplicamos medidas técnicas y organizativas adecuadas: conexión cifrada (HTTPS), acceso
+    restringido a la información y deber de confidencialidad.
+  </p>
+
+  <h2>11. Cookies</h2>
+  <p>
+    Lo explicamos en la <a href="/cookies">política de cookies</a>.
+  </p>
+</Legal>

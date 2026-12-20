@@ -1,0 +1,31 @@
+---
+import { CONFIG } from '../config';
+const L = CONFIG.legal;
+---
+
+<ul class="datos">
+  <li>
+    <strong>Titular:</strong> {L.titular}
+  </li>
+  <li>
+    <strong>Nombre comercial:</strong> {L.nombreComercial}
+  </li>
+  <li>
+    <strong>NIF:</strong> {L.nif}
+  </li>
+  <li>
+    <strong>Domicilio:</strong> {L.domicilio}, {L.pais}
+  </li>
+  <li>
+    <strong>Correo electrónico:</strong> <a href={`mailto:${L.email}`}>{L.email}</a>
+  </li>
+  <li>
+    <strong>Teléfono:</strong> <a href={`tel:${CONFIG.contacto.telefonoE164}`}>{L.telefono}</a>
+  </li>
+  <li>
+    <strong>Actividad:</strong> {L.actividad}.
+  </li>
+  <li>
+    <strong>Sitio web:</strong> {L.dominio}
+  </li>
+</ul>

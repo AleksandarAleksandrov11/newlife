@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  title="Página no encontrada · New Life"
+  description="La página que buscas no existe. Vuelve al inicio de New Life."
+  path="/404"
+  robots="noindex, follow"
+>
+  <a href="#contenido" class="skip-link">
+    Saltar al contenido
+  </a>
+  <Header base="/" solid />
+  <main id="contenido" class="nf band-dark" tabindex="-1">
+    <div class="container-x nf-inner">
+      <p class="eyebrow">Error 404</p>
+      <h1 class="nf-title">Esta página no existe.</h1>
+      <p class="lead">Puede que el enlace esté mal escrito o que la página ya no esté.</p>
+      <div class="nf-actions">
+        <a href="/" class="btn btn-primary">
+          Volver al inicio
+        </a>
+        <a href="/#reservar" class="link nf-link">
+          Reservar mi primera llamada gratuita
+        </a>
+      </div>
+    </div>
+  </main>
+  <Footer base="/" />
+</Base>
+
+<style>
+  .nf {
+    min-height: 70svh;
+    display: flex;
+    align-items: center;
+    padding-block: calc(var(--header-h) + 64px) 96px;
+  }
+
+  .nf-inner {
+    display: grid;
+    gap: 18px;
+    justify-items: start;
+  }
+
+  .nf-title {
+    font-size: clamp(2.5rem, 1.8rem + 3vw, 4rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: #fff;
+  }
+
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    margin-top: 8px;
+  }
+
+  .nf-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

@@ -1,0 +1,129 @@
+---
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { CONFIG } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  heading: string;
+}
+
+const { title, description, path, heading } = Astro.props;
+---
+
+<Base title={title} description={description} path={path} robots="index, follow">
+  <a href="#contenido" class="skip-link">
+    Saltar al contenido
+  </a>
+  <Header base="/" solid />
+  <main id="contenido" class="legal" tabindex="-1">
+    <article class="container-x legal-inner">
+      <p class="eyebrow">Información legal</p>
+      <h1 class="legal-title">{heading}</h1>
+      <div class="prose">
+        <slot />
+      </div>
+      <p class="legal-updated">Última actualización: {CONFIG.legal.ultimaActualizacion}</p>
+    </article>
+  </main>
+  <Footer base="/" />
+</Base>
+
+<style>
+  .legal {
+    padding-block: calc(var(--header-h) + 56px) 96px;
+  }
+
+  .legal-inner {
+    max-width: calc(72ch + 2 * var(--gutter));
+  }
+
+  .legal-title {
+    margin-top: 12px;
+    font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+
+  .prose {
+    margin-top: 32px;
+    line-height: 1.7;
+  }
+
+  .prose :global(h2) {
+    margin: 44px 0 12px;
+    font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .prose :global(h3) {
+    margin: 28px 0 8px;
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin: 0 0 16px;
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 1.25em;
+  }
+
+  .prose :global(li) {
+    margin-bottom: 6px;
+  }
+
+  .prose :global(a) {
+    color: var(--color-accent-ink);
+    font-weight: 600;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+
+  .prose :global(table) {
+    width: 100%;
+    margin: 8px 0 20px;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+
+  .prose :global(.table-wrap) {
+    overflow-x: auto;
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    padding: 10px 12px;
+    border: 1px solid var(--color-line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .prose :global(th) {
+    background: var(--color-white);
+  }
+
+  .prose :global(.datos) {
+    padding: 20px 24px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    list-style: none;
+  }
+
+  .legal-updated {
+    margin-top: 48px;
+    color: var(--color-ink-2);
+    font-size: 0.9375rem;
+  }
+</style>

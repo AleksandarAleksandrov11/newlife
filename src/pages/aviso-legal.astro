@@ -1,0 +1,91 @@
+---
+import Legal from '../layouts/Legal.astro';
+import TitularData from '../components/TitularData.astro';
+import { CONFIG } from '../config';
+const L = CONFIG.legal;
+---
+
+<Legal
+  title="Aviso legal · New Life"
+  description="Aviso legal de newlifesalud.com: datos del titular, condiciones de uso, propiedad intelectual y responsabilidad."
+  path="/aviso-legal"
+  heading="Aviso legal"
+>
+  <p>
+    En cumplimiento de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información
+    y de Comercio Electrónico (LSSI-CE), te informamos de los datos del titular de este sitio web.
+  </p>
+
+  <h2>1. Datos del titular</h2>
+  <TitularData />
+
+  <h2>2. Objeto</h2>
+  <p>
+    Esta web informa sobre New Life, un programa online de acompañamiento para dejar las adicciones
+    y los malos hábitos, con cambio de hábitos y crecimiento personal, y permite reservar una
+    primera llamada gratuita a través de la agenda de Google Calendar.
+  </p>
+
+  <h2>3. Aviso de salud</h2>
+  <p>
+    New Life es un programa de acompañamiento, hábitos y crecimiento personal.
+    <strong>No es un servicio sanitario y no sustituye a la atención médica ni psicológica.</strong>
+    Si tomas medicación o sigues un tratamiento, no lo dejes sin hablar con tu médico. Los
+    contenidos de esta web son informativos y no constituyen diagnóstico ni tratamiento.
+  </p>
+  <p>
+    En una emergencia, llama al <a href="tel:112">112</a>. Si tienes pensamientos de hacerte daño,
+    llama al <a href="tel:024">024</a>, la línea de atención a la conducta suicida, gratuita y
+    disponible las 24 horas.
+  </p>
+
+  <h2>4. Condiciones de uso</h2>
+  <p>
+    El acceso a esta web es gratuito y supone aceptar este aviso legal. Te comprometes a hacer un
+    uso adecuado de los contenidos, de acuerdo con la ley, la buena fe y el orden público, y a no
+    emplearlos para actividades ilícitas o que puedan dañar a terceros o al propio sitio.
+  </p>
+
+  <h2>5. Contratación</h2>
+  <p>
+    Esta web no vende nada directamente. El programa es de pago: los planes, las condiciones y el
+    precio se explican en la primera llamada, que es gratuita y sin compromiso. Cualquier
+    contratación posterior se formaliza aparte, con sus propias condiciones.
+  </p>
+
+  <h2>6. Propiedad intelectual e industrial</h2>
+  <p>
+    Los textos, el diseño, el logotipo, las ilustraciones y el resto de contenidos de esta web son
+    propiedad del titular o se usan con licencia. No se permite reproducirlos, distribuirlos o
+    transformarlos sin autorización expresa, salvo para uso personal y privado.
+  </p>
+
+  <h2>7. Enlaces a terceros</h2>
+  <p>
+    La web enlaza a servicios de terceros (Google Calendar, WhatsApp e Instagram). No controlamos
+    esos servicios ni respondemos de sus contenidos o de sus políticas de privacidad.
+  </p>
+
+  <h2>8. Responsabilidad</h2>
+  <p>
+    Trabajamos para que la información sea correcta y esté actualizada, pero no garantizamos la
+    ausencia de errores ni la disponibilidad continua de la web. El titular no responde de los daños
+    derivados de un uso indebido de la web ni de interrupciones ajenas a su control.
+  </p>
+
+  <h2>9. Protección de datos y cookies</h2>
+  <p>
+    Consulta la <a href="/privacidad">política de privacidad</a> y la
+    <a href="/cookies">política de cookies</a>.
+  </p>
+
+  <h2>10. Legislación aplicable</h2>
+  <p>
+    Este aviso legal se rige por la legislación española. Para cualquier controversia, las partes se
+    someten a los juzgados y tribunales que correspondan conforme a la ley; si eres consumidor, los
+    de tu domicilio.
+  </p>
+  <p>
+    Contacto: <a href={`mailto:${L.email}`}>{L.email}</a>.
+  </p>
+</Legal>
