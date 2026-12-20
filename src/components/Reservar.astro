@@ -12,7 +12,6 @@ const cal = CONFIG.calendario;
 ---
 
 <section id="reservar" class="section reservar has-tex" aria-labelledby="reservar-title">
-  <div class="tex tex-dots" aria-hidden="true"></div>
   <div class="tex tex-glow glow-r" aria-hidden="true"></div>
   <div class="container-x">
     <div class="reservar-head" data-reveal>
@@ -145,12 +144,13 @@ const cal = CONFIG.calendario;
 
   /* --- Tarjeta del calendario ----------------------------------------------------------- */
   .cal-shell {
-    --cal-h: 960px;
-    max-width: 1040px;
-    margin-inline: auto;
+    --cal-h: 620px;
+    max-width: 920px;
+    /* En móvil la tarjeta casi toca los bordes: más ancho útil para la agenda. */
+    margin-inline: calc(-1 * var(--gutter) + 8px);
     overflow: hidden;
     border: 1px solid var(--color-line);
-    border-radius: 28px;
+    border-radius: 24px;
     background: var(--color-white);
     box-shadow:
       0 40px 80px -40px rgb(6 18 24 / 0.35),
@@ -159,7 +159,8 @@ const cal = CONFIG.calendario;
 
   @media (min-width: 768px) {
     .cal-shell {
-      --cal-h: 860px;
+      --cal-h: 640px;
+      margin-inline: auto;
     }
   }
 
@@ -221,6 +222,13 @@ const cal = CONFIG.calendario;
     font-weight: 600;
     text-decoration: none;
     transition: background-color 0.2s var(--ease);
+  }
+
+  /* Móvil: la propia agenda de Google ya muestra el título; se quita la cabecera para ganar alto. */
+  @media (max-width: 767.98px) {
+    .cal-bar {
+      display: none;
+    }
   }
 
   .cal-external:hover {
