@@ -1,0 +1,24 @@
+---
+/** El único CTA de la web: siempre lleva a #reservar. */
+import { CTA } from '../config';
+import Icon from './Icon.astro';
+
+interface Props {
+  texto?: string;
+  size?: 'normal' | 'small';
+  class?: string;
+  /** Lugar del botón, para el QA (data-cta). */
+  lugar: string;
+}
+
+const { texto = CTA.texto, size = 'normal', class: className, lugar } = Astro.props;
+---
+
+<a
+  href={CTA.href}
+  class:list={['btn btn-primary', size === 'small' && 'btn-small', className]}
+  data-cta={lugar}
+>
+  <span>{texto}</span>
+  {size === 'normal' && <Icon name="arrow-right" size={20} strokeWidth={2.25} />}
+</a>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<rect width="64" height="64" rx="14.08" fill="#061218"/>
+<g transform="translate(6.399999999999999 14.445714285714285) scale(0.3657142857142857)">
+  <mask id="nl-i" maskUnits="userSpaceOnUse" x="0" y="0" width="140" height="96">
+    <rect width="140" height="96" fill="#fff"/>
+    <path d="M3 50H67L72 30L80 70L85 50H137" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </mask>
+  <path d="M15 80V16L55 80V16M93 16V80H127" fill="none" stroke="#1CC8D8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" mask="url(#nl-i)"/>
+  <path d="M3 50H67L72 30L80 70L85 50H137" fill="none" stroke="#1CC8D8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

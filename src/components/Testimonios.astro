@@ -1,0 +1,245 @@
+---
+/**
+ * Testimonios en carrusel infinito (marquee CSS puro, hacia la izquierda).
+ * - Los de ejemplo (`ejemplo: true`) solo se muestran en local y Preview. En producción, si no
+ *   queda ninguno real, la sección no se renderiza (sin huecos ni anclas rotas).
+ * - prefers-reduced-motion: sin animación; fila con scroll horizontal manual y scroll-snap.
+ * - La segunda copia (para el bucle) va con aria-hidden e inert.
+ */
+import { MOSTRAR_EJEMPLOS } from '../config';
+import { TESTIMONIOS } from '../content/home';
+import { TESTIMONIOS_DATOS } from '../content/testimonios';
+
+const lista = TESTIMONIOS_DATOS.filter((t) => !t.ejemplo || MOSTRAR_EJEMPLOS);
+const hayEjemplos = lista.some((t) => t.ejemplo);
+const copias = [0, 1];
+---
+
+{lista.length > 0 && (
+  <section
+    id="testimonios"
+    class="section band-white testimonios"
+    aria-labelledby="testimonios-title"
+    data-ejemplo={hayEjemplos ? 'true' : undefined}
+  >
+    <div class="container-x">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Testimonios</p>
+        <h2 id="testimonios-title" class="h-section">
+          {TESTIMONIOS.titulo}
+        </h2>
+        {hayEjemplos && (
+          <p class="testimonios-aviso">
+            <span class="tag-ejemplo">Ejemplo</span> Contenido de muestra: no se publica en la web
+            real hasta que haya testimonios reales.
+          </p>
+        )}
+      </div>
+    </div>
+    <div
+      class="marquee"
+      data-marquee
+      tabindex="0"
+      aria-label="Testimonios. Pasa el ratón o enfoca para pausar."
+    >
+      <div class="marquee-track">
+        {copias.map((copia) => (
+          <ul
+            class="marquee-group"
+            aria-hidden={copia === 1 ? 'true' : undefined}
+            inert={copia === 1 ? true : undefined}
+            data-copia={copia}
+          >
+            {lista.map((t) => (
+              <li class="testimonio card" data-ejemplo={t.ejemplo ? 'true' : undefined}>
+                <div class="testimonio-top">
+                  <span class="testimonio-mark" aria-hidden="true">
+                    “
+                  </span>
+                  {t.ejemplo && <span class="tag-ejemplo">Ejemplo</span>}
+                </div>
+                <blockquote class="testimonio-text">
+                  <p>{t.texto}</p>
+                </blockquote>
+                <p class="testimonio-who">
+                  <strong>{t.nombre}</strong>
+                  <span>{t.contexto}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+    <div class="container-x marquee-controls">
+      <button type="button" class="marquee-toggle" data-marquee-toggle aria-pressed="false">
+        Pausar el carrusel
+      </button>
+    </div>
+  </section>
+)}
+
+<style>
+  .testimonios-aviso {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-ink-2);
+  }
+
+  .marquee {
+    --gap: 16px;
+    --duracion: 70s;
+    position: relative;
+    overflow: hidden;
+    padding-block: 4px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+
+  @media (min-width: 768px) {
+    .marquee {
+      --gap: 20px;
+      --duracion: 55s;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+  }
+
+  .marquee:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--duracion) linear infinite;
+    will-change: transform;
+  }
+
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track,
+  .marquee.is-paused .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .marquee-group {
+    display: flex;
+    gap: var(--gap);
+    margin: 0;
+    padding: 0 var(--gap) 0 0;
+    list-style: none;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .testimonio {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: min(82vw, 340px);
+    padding: 24px;
+    background: var(--color-paper);
+  }
+
+  .testimonio-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 32px;
+  }
+
+  .testimonio-mark {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 0.6;
+    color: var(--color-accent);
+    padding-top: 14px;
+  }
+
+  .testimonio-text {
+    flex: 1;
+    margin: 0;
+  }
+
+  .testimonio-text p {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  .testimonio-who {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+
+  .testimonio-who span {
+    color: var(--color-ink-2);
+    font-size: 0.875rem;
+  }
+
+  .marquee-controls {
+    display: none;
+    margin-top: 16px;
+  }
+
+  :global(.js) .marquee-controls {
+    display: block;
+  }
+
+  .marquee-toggle {
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--color-accent-ink);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+
+  /* Menos movimiento: sin animación, scroll manual con snap y una sola copia. */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      -webkit-mask-image: none;
+      mask-image: none;
+      padding-inline: var(--gutter);
+      padding-bottom: 12px;
+    }
+
+    .marquee-track {
+      animation: none;
+    }
+
+    .marquee-group[data-copia='1'] {
+      display: none;
+    }
+
+    .testimonio {
+      scroll-snap-align: start;
+    }
+
+    :global(.js) .marquee-controls {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,15 @@
+dist
+.vercel
+.astro
+node_modules
+package-lock.json
+qa/lighthouse
+qa/screenshots
+test-results
+playwright-report
+dist-prod
+_brief
+PLAN.md
+PENDIENTES.md
+QA-REPORT.md
+CREDITS.md

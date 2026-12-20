@@ -1,0 +1,81 @@
+---
+/**
+ * Barra CTA fija en móvil (< 768 px). Sin JS se ve siempre. Con JS se esconde mientras el CTA
+ * del hero o la sección #reservar están a la vista (para no duplicar el CTA) y se coloca encima
+ * del banner de cookies (variable --cb-h).
+ */
+import { CTA } from '../config';
+---
+
+<div class="sticky-cta" data-sticky>
+  <a href={CTA.href} class="btn btn-primary sticky-btn" data-cta="barra-movil">
+    <span class="sticky-main">{CTA.textoBarra}</span>
+    <span class="sticky-sub">{CTA.microlinea}</span>
+  </a>
+</div>
+
+<style>
+  .sticky-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--cb-h, 0px);
+    z-index: 60;
+    padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+    background: rgb(6 18 24 / 0.92);
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition:
+      transform 0.3s var(--ease),
+      opacity 0.3s var(--ease);
+  }
+
+  :global(html[data-cookie-banner='open']) .sticky-cta {
+    padding-bottom: 10px;
+  }
+
+  .sticky-cta.is-hidden {
+    transform: translateY(110%);
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition:
+      transform 0.3s var(--ease),
+      opacity 0.3s var(--ease),
+      visibility 0s linear 0.3s;
+  }
+
+  .sticky-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    min-height: 56px;
+    padding: 8px 16px;
+  }
+
+  .sticky-main {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .sticky-sub {
+    font-size: 0.75rem;
+    font-weight: 500;
+    opacity: 0.85;
+  }
+
+  @media (min-width: 768px) {
+    .sticky-cta {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sticky-cta,
+    .sticky-cta.is-hidden {
+      transition: none;
+    }
+  }
+</style>

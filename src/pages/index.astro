@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Claves from '../components/Claves.astro';
+import Reconoces from '../components/Reconoces.astro';
+import Enfoque from '../components/Enfoque.astro';
+import Programa from '../components/Programa.astro';
+import Pasos from '../components/Pasos.astro';
+import Familia from '../components/Familia.astro';
+import Historia from '../components/Historia.astro';
+import Testimonios from '../components/Testimonios.astro';
+import Faq from '../components/Faq.astro';
+import Reservar from '../components/Reservar.astro';
+import Footer from '../components/Footer.astro';
+import StickyCta from '../components/StickyCta.astro';
+import { buildJsonLd } from '../lib/jsonld';
+---
+
+<Base path="/" jsonLd={buildJsonLd()}>
+  <a href="#contenido" class="skip-link">
+    Saltar al contenido
+  </a>
+  <Header />
+  <main id="contenido" tabindex="-1">
+    <Hero />
+    <Claves />
+    <Reconoces />
+    <Enfoque />
+    <Programa />
+    <Pasos />
+    <Familia />
+    <Historia />
+    <Testimonios />
+    <Faq />
+    <Reservar />
+  </main>
+  <Footer />
+  <StickyCta />
+</Base>

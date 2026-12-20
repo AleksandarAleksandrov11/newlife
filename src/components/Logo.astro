@@ -1,0 +1,37 @@
+---
+/**
+ * Logo de New Life en SVG en línea (sin petición extra y nítido a cualquier tamaño).
+ * variant: "horizontal" (cabecera) o "apilado" (footer). tone: "claro" para fondos oscuros,
+ * "oscuro" para fondos claros. El texto accesible lo pone el enlace que lo envuelve.
+ */
+import horizontalClaro from '../assets/brand/logo-horizontal-claro.svg?raw';
+import horizontalOscuro from '../assets/brand/logo-horizontal-oscuro.svg?raw';
+import apiladoClaro from '../assets/brand/logo-claro.svg?raw';
+import apiladoOscuro from '../assets/brand/logo-oscuro.svg?raw';
+
+interface Props {
+  variant?: 'horizontal' | 'apilado';
+  tone?: 'claro' | 'oscuro';
+  class?: string;
+}
+
+const { variant = 'horizontal', tone = 'claro', class: className } = Astro.props;
+const raw = {
+  'horizontal-claro': horizontalClaro,
+  'horizontal-oscuro': horizontalOscuro,
+  'apilado-claro': apiladoClaro,
+  'apilado-oscuro': apiladoOscuro,
+}[`${variant}-${tone}` as const];
+
+// Decorativo dentro de su enlace: fuera role/aria-label/title, y tamaño por CSS.
+// Solo se tocan los atributos de la etiqueta <svg> raíz (los de la máscara se conservan).
+const svg = raw
+  .replace(/<svg[^>]*>/, (tag) =>
+    tag
+      .replace(/\s(role|aria-label|width|height)="[^"]*"/g, '')
+      .replace('<svg ', `<svg aria-hidden="true" focusable="false" class="${className ?? ''}" `),
+  )
+  .replace(/<title>.*?<\/title>\s*/s, '');
+---
+
+<Fragment set:html={svg} />

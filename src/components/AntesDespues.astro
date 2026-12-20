@@ -1,0 +1,127 @@
+---
+/**
+ * Antes y hoy del fundador, lado a lado.
+ * - Con fotos reales en src/assets/fundador/antes.* y despues.*: se muestran siempre.
+ * - Sin ellas: marcadores neutros con la etiqueta «Ejemplo», solo en local y en Preview.
+ * - En producción sin fotos reales: no se renderiza nada.
+ */
+import { Picture } from 'astro:assets';
+import { CONFIG, MOSTRAR_EJEMPLOS } from '../config';
+import { HISTORIA } from '../content/home';
+import { ANTES, DESPUES } from '../lib/fotos';
+
+const reales = Boolean(ANTES && DESPUES);
+const ejemplo = !reales;
+const mostrar = reales || MOSTRAR_EJEMPLOS;
+const T = HISTORIA.antesDespues;
+const nombre = CONFIG.fundador.nombre;
+const lados = [
+  { etiqueta: T.antes, foto: ANTES, alt: `${nombre} antes de empezar su cambio` },
+  { etiqueta: T.despues, foto: DESPUES, alt: `${nombre} en la actualidad` },
+];
+---
+
+{mostrar && (
+  <div class="ad" data-ejemplo={ejemplo ? 'true' : undefined}>
+    <div class="ad-head">
+      <h3 class="h-card">{T.titulo}</h3>
+      {ejemplo && <span class="tag-ejemplo">Ejemplo</span>}
+    </div>
+    <div class="ad-grid">
+      {lados.map((lado) => (
+        <figure class="ad-fig">
+          {reales && lado.foto ? (
+            <Picture
+              src={lado.foto}
+              alt={lado.alt}
+              formats={['avif', 'webp']}
+              widths={[320, 480, 640]}
+              sizes="(min-width: 1024px) 260px, 45vw"
+              loading="lazy"
+              decoding="async"
+              class="ad-img"
+            />
+          ) : (
+            <div class="ad-placeholder" role="img" aria-label={`Foto de ejemplo: ${lado.etiqueta}`}>
+              <svg viewBox="0 0 120 150" aria-hidden="true" focusable="false">
+                <circle cx="60" cy="52" r="22" />
+                <path d="M20 150 C20 108 38 90 60 90 C82 90 100 108 100 150 Z" />
+              </svg>
+              <span class="ad-placeholder-text">Foto de ejemplo</span>
+            </div>
+          )}
+          <figcaption>{lado.etiqueta}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+)}
+
+<style>
+  .ad {
+    display: grid;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .ad-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .ad-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .ad-fig {
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .ad-fig figcaption {
+    font-weight: 700;
+    font-size: 0.9375rem;
+  }
+
+  .ad-fig :global(.ad-img),
+  .ad-placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
+
+  .ad-placeholder {
+    position: relative;
+    display: grid;
+    place-items: end center;
+    overflow: hidden;
+    background: linear-gradient(160deg, #dfeaee, #c3d5db);
+  }
+
+  .ad-fig:last-child .ad-placeholder {
+    background: linear-gradient(160deg, #c9eef2, #8fd6de);
+  }
+
+  .ad-placeholder svg {
+    width: 70%;
+    fill: rgb(11 26 34 / 0.18);
+  }
+
+  .ad-placeholder-text {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.85);
+    color: var(--color-ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+</style>

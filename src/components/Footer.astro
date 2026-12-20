@@ -1,0 +1,241 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { CONFIG } from '../config';
+import { FOOTER, NAV } from '../content/home';
+
+interface Props {
+  base?: string;
+}
+
+const { base = '' } = Astro.props;
+const C = CONFIG.contacto;
+const L = CONFIG.legal;
+const year = 2026;
+---
+
+<footer class="site-footer band-dark">
+  <div class="container-x">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href={`${base}#inicio`} class="footer-logo" aria-label="New Life, ir al inicio">
+          <Logo variant="apilado" tone="claro" class="footer-logo-svg" />
+        </a>
+        <p class="footer-eslogan">{FOOTER.eslogan}</p>
+        <p class="footer-lema">{FOOTER.lema}</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Navegación">
+        <h2 class="footer-h">Navegación</h2>
+        <ul>
+          {NAV.map((n) => (
+            <li>
+              <a href={`${base}${n.href}`}>{n.texto}</a>
+            </li>
+          ))}
+          <li>
+            <a href={`${base}#reservar`}>Reservar llamada</a>
+          </li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Legal">
+        <h2 class="footer-h">Legal</h2>
+        <ul>
+          <li>
+            <a href="/aviso-legal">Aviso legal</a>
+          </li>
+          <li>
+            <a href="/privacidad">Privacidad</a>
+          </li>
+          <li>
+            <a href="/cookies">Cookies</a>
+          </li>
+          <li>
+            <a href="/cookies#configurar" data-open-cookie-settings>
+              Configurar cookies
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2 class="footer-h">Contacto</h2>
+        <ul class="footer-contact">
+          <li>
+            <a href={`tel:${C.telefonoE164}`}>
+              <Icon name="phone" size={18} />
+              <span>{C.telefono}</span>
+            </a>
+          </li>
+          <li>
+            <a href={C.whatsapp} target="_blank" rel="noopener noreferrer">
+              <Icon name="message-circle" size={18} />
+              <span>WhatsApp</span>
+              <span class="sr-only"> (se abre en una pestaña nueva)</span>
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${C.email}`}>
+              <Icon name="mail" size={18} />
+              <span class="footer-email">{C.email}</span>
+            </a>
+          </li>
+          {CONFIG.instagram.map((ig) => (
+            <li>
+              <a href={ig.url} target="_blank" rel="noopener noreferrer">
+                <Icon name="instagram" size={18} />
+                <span>{ig.usuario}</span>
+                <span class="sr-only"> en Instagram (se abre en una pestaña nueva)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-aviso" role="note" aria-label="Aviso de salud">
+      <p>{FOOTER.avisoSalud}</p>
+      <p>
+        <strong>
+          En una emergencia, llama al <a href="tel:112">112</a>.
+        </strong>{' '}
+        Si tienes pensamientos de hacerte daño, llama al <a href="tel:024">024</a> (atención a la
+        conducta suicida, gratuito y 24 horas).
+      </p>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} New Life</p>
+      <p>
+        Titular: {L.titular} · NIF: {L.nif}
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: 64px 32px;
+    border-top: 1px solid var(--color-line-dark);
+  }
+
+  .footer-top {
+    display: grid;
+    gap: 40px;
+  }
+
+  @media (min-width: 768px) {
+    .footer-top {
+      grid-template-columns: 1.4fr 1fr 1fr 1.4fr;
+      gap: 32px;
+    }
+  }
+
+  .footer-logo {
+    display: inline-block;
+    border-radius: 8px;
+  }
+
+  .footer-logo :global(.footer-logo-svg) {
+    width: 132px;
+    height: auto;
+  }
+
+  .footer-eslogan {
+    margin: 20px 0 4px;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .footer-lema {
+    margin: 0;
+    color: var(--color-light-2);
+    font-size: 0.9375rem;
+  }
+
+  .footer-h {
+    margin-bottom: 8px;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .footer-col ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-col a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--color-light);
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+
+  .footer-col a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .footer-contact :global(svg) {
+    flex: none;
+    color: var(--color-accent);
+  }
+
+  .footer-email {
+    word-break: break-all;
+  }
+
+  .footer-aviso {
+    display: grid;
+    gap: 8px;
+    margin-top: 48px;
+    padding: 20px 24px;
+    border: 1px solid var(--color-line-dark);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-light-2);
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .footer-aviso p {
+    margin: 0;
+  }
+
+  .footer-aviso strong {
+    color: #fff;
+  }
+
+  .footer-aviso a {
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-line-dark);
+    color: var(--color-light-2);
+    font-size: 0.8125rem;
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+</style>

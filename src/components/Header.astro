@@ -1,0 +1,140 @@
+---
+/**
+ * Cabecera fija. Transparente sobre el hero y sólida con desenfoque al hacer scroll
+ * (clase .is-scrolled, ver scripts/header.ts). En móvil: solo logo y botón, sin menú.
+ */
+import Logo from './Logo.astro';
+import { CTA } from '../config';
+import { NAV } from '../content/home';
+
+interface Props {
+  /** En las páginas legales los enlaces llevan a la home. */
+  base?: string;
+  solid?: boolean;
+}
+
+const { base = '', solid = false } = Astro.props;
+---
+
+<header class:list={['site-header', solid && 'is-solid']} data-header>
+  <div class="container-x header-inner">
+    <a href={`${base}#inicio`} class="header-logo" aria-label="New Life, ir al inicio">
+      <Logo variant="horizontal" tone="claro" class="header-logo-svg" />
+    </a>
+    <nav class="header-nav" aria-label="Principal">
+      <ul>
+        {NAV.map((item) => (
+          <li>
+            <a href={`${base}${item.href}`}>{item.texto}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a href={`${base}${CTA.href}`} class="btn btn-primary btn-small header-cta" data-cta="header">
+      {CTA.textoCorto}
+    </a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: var(--header-h);
+    color: var(--color-light);
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 0.3s var(--ease),
+      border-color 0.3s var(--ease);
+  }
+
+  .site-header:global(.is-scrolled),
+  .site-header.is-solid {
+    background: rgb(6 18 24 / 0.86);
+    border-bottom-color: rgb(255 255 255 / 0.08);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    backdrop-filter: saturate(140%) blur(14px);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 100%;
+  }
+
+  .header-logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    border-radius: 8px;
+  }
+
+  .header-logo :global(.header-logo-svg) {
+    height: 30px;
+    width: auto;
+  }
+
+  @media (min-width: 768px) {
+    .header-logo :global(.header-logo-svg) {
+      height: 36px;
+    }
+  }
+
+  .header-nav {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .header-nav {
+      display: block;
+      margin-left: auto;
+    }
+
+    .header-nav ul {
+      display: flex;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .header-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      color: var(--color-light);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 0.2s var(--ease);
+    }
+
+    .header-nav a:hover {
+      background: rgb(255 255 255 / 0.08);
+    }
+  }
+
+  .header-cta {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header {
+      transition: none;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .site-header:global(.is-scrolled),
+    .site-header.is-solid {
+      background: var(--color-night);
+      backdrop-filter: none;
+    }
+  }
+</style>

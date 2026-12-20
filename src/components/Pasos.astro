@@ -1,0 +1,132 @@
+---
+import CtaButton from './CtaButton.astro';
+import { PASOS } from '../content/home';
+---
+
+<section id="como-funciona" class="section" aria-labelledby="pasos-title">
+  <div class="container-x">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Paso a paso</p>
+      <h2 id="pasos-title" class="h-section">
+        {PASOS.titulo}
+      </h2>
+      <p class="lead">{PASOS.subtitulo}</p>
+    </div>
+    <ol class="steps">
+      {PASOS.pasos.map((paso, i) => (
+        <li class="step" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+          <span class="step-num" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <div class="step-body">
+            <h3 class="h-card">
+              <span class="sr-only">Paso {i + 1}: </span>
+              {paso.titulo}
+            </h3>
+            <p>{paso.texto}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="pasos-foot" data-reveal>
+      <p>{PASOS.nota}</p>
+      <CtaButton lugar="como-funciona" />
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Móvil: línea de tiempo vertical. */
+  .steps {
+    position: relative;
+    display: grid;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .steps::before {
+    content: '';
+    position: absolute;
+    left: 27px;
+    top: 28px;
+    bottom: 28px;
+    width: 2px;
+    background: linear-gradient(var(--color-accent), rgb(28 200 216 / 0.15));
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .step-num {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--color-night);
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  .step-body {
+    display: grid;
+    gap: 8px;
+    padding-top: 12px;
+  }
+
+  .step-body p {
+    margin: 0;
+    color: var(--color-ink-2);
+  }
+
+  /* Escritorio: línea de tiempo horizontal. */
+  @media (min-width: 1024px) {
+    .steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .steps::before {
+      left: 28px;
+      right: 28px;
+      top: 27px;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+      background: linear-gradient(90deg, var(--color-accent), rgb(28 200 216 / 0.15));
+    }
+
+    .step {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .step-body {
+      padding-top: 0;
+    }
+  }
+
+  .pasos-foot {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+    margin-top: 56px;
+  }
+
+  .pasos-foot p {
+    margin: 0;
+    color: var(--color-ink-2);
+    font-size: 0.9375rem;
+  }
+</style>

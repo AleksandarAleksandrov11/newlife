@@ -1,0 +1,441 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------------------------------------
+ * Fuentes: Outfit (titulares) e Inter (cuerpo), autoalojadas. Fuentes de respaldo con la métrica
+ * ajustada sobre Arial/Liberation Sans para que el cambio de fuente no mueva nada (CLS ≈ 0).
+ * ---------------------------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Outfit Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Outfit Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 96%;
+  ascent-override: 104%;
+  descent-override: 27%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 105.7%;
+  ascent-override: 91.7%;
+  descent-override: 22.8%;
+  line-gap-override: 0%;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Tokens
+ * ---------------------------------------------------------------------------------------------- */
+@theme {
+  --font-display: 'Outfit Variable', 'Outfit Fallback', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter Fallback', system-ui, sans-serif;
+
+  --color-night: #061218; /* fondo oscuro */
+  --color-surface: #0b1b24; /* superficie sobre oscuro */
+  --color-surface-2: #10242f;
+  --color-accent: #1cc8d8; /* turquesa: único color vivo */
+  --color-accent-ink: #0a7f8d; /* turquesa oscuro para texto sobre claro (AA) */
+  --color-paper: #f6fafb;
+  --color-white: #ffffff;
+  --color-ink: #0b1a22;
+  --color-ink-2: #4b5d66; /* texto secundario sobre claro */
+  --color-light: #f2f8fa; /* texto sobre oscuro */
+  --color-light-2: #9fb3bb; /* secundario sobre oscuro */
+  --color-line: #dbe5e8; /* bordes sobre claro */
+  --color-line-dark: #1b3440; /* bordes sobre oscuro */
+}
+
+:root {
+  --container: 1120px;
+  --gutter: 20px;
+  --section-y: 72px;
+  --header-h: 64px;
+  --radius: 24px;
+  --radius-sm: 14px;
+  --sticky-h: 0px; /* alto de la barra CTA móvil (lo fija la media query) */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+    --header-h: 76px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --section-y: 128px;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Base
+ * ---------------------------------------------------------------------------------------------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem; /* 17 px */
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.125rem; /* 18 px */
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  [id] {
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-night);
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Componentes reutilizables
+ * ---------------------------------------------------------------------------------------------- */
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: calc(var(--container) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .section {
+    padding-block: var(--section-y);
+  }
+
+  .band-dark {
+    background: var(--color-night);
+    color: var(--color-light);
+  }
+
+  .band-white {
+    background: var(--color-white);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 12px;
+    top: -100px;
+    z-index: 100;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: var(--color-accent);
+    color: var(--color-night);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    top: 12px;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent-ink);
+  }
+
+  .band-dark .eyebrow {
+    color: var(--color-accent);
+  }
+
+  .h-section {
+    font-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+  }
+
+  .h-card {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .lead {
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    line-height: 1.55;
+    color: var(--color-ink-2);
+  }
+
+  .band-dark .lead {
+    color: var(--color-light-2);
+  }
+
+  .section-head {
+    display: grid;
+    gap: 16px;
+    max-width: 760px;
+    margin-bottom: 40px;
+  }
+
+  @media (min-width: 1024px) {
+    .section-head {
+      margin-bottom: 56px;
+    }
+  }
+
+  .section-head--center {
+    margin-inline: auto;
+    text-align: center;
+    justify-items: center;
+  }
+
+  /* Botón principal: el único CTA de la web. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 14px 28px;
+    border: 0;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    font-weight: 650;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 0.25s var(--ease),
+      background-color 0.25s var(--ease),
+      box-shadow 0.25s var(--ease);
+  }
+
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-night);
+    box-shadow: 0 8px 24px -12px rgb(28 200 216 / 0.7);
+  }
+
+  .btn-primary:hover {
+    background: #3fd6e4;
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: inherit;
+    border: 1.5px solid currentColor;
+  }
+
+  .btn-ghost:hover {
+    background: rgb(28 200 216 / 0.08);
+  }
+
+  .btn-small {
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 0.9375rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn,
+    .btn:hover {
+      transition: none;
+      transform: none;
+    }
+  }
+
+  .link {
+    color: var(--color-accent-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+
+  .band-dark .link {
+    color: var(--color-accent);
+  }
+
+  .card {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-white);
+  }
+
+  .band-dark .card {
+    border-color: var(--color-line-dark);
+    background: var(--color-surface);
+  }
+
+  .icon-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex: none;
+    border-radius: 14px;
+    background: rgb(28 200 216 / 0.12);
+    color: var(--color-accent-ink);
+  }
+
+  .band-dark .icon-badge {
+    background: rgb(28 200 216 / 0.12);
+    color: var(--color-accent);
+  }
+
+  /* Etiqueta «Ejemplo» del contenido de muestra (nunca en producción). */
+  .tag-ejemplo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #fff4d6;
+    color: #6b4a00;
+    border: 1px solid #f0d38a;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  /* Marcador visible de un dato que falta. */
+  .pendiente {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: #fff4d6;
+    color: #6b4a00;
+    font-weight: 700;
+    outline: 1px dashed #c99a2e;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Aparición suave al hacer scroll. Solo si hay JS (clase .js en <html>) y movimiento permitido.
+ * Se anima opacidad y transform: no mueve el contenido de alrededor (CLS 0).
+ * ---------------------------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s var(--ease),
+      transform 0.7s var(--ease);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Barra CTA fija en móvil: el body reserva su alto para no tapar el footer. */
+@media (max-width: 767.98px) {
+  :root {
+    --sticky-h: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  body.has-sticky {
+    padding-bottom: var(--sticky-h);
+  }
+}
+
+/* Alto contraste forzado (Windows): los bordes y botones siguen siendo visibles. */
+@media (forced-colors: active) {
+  .btn,
+  .card {
+    border: 1px solid CanvasText;
+  }
+}

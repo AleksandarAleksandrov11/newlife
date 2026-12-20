@@ -1,0 +1,144 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+import CtaButton from './CtaButton.astro';
+import { PROGRAMA } from '../content/home';
+---
+
+<section id="programa" class="section band-dark programa" aria-labelledby="programa-title">
+  <div class="container-x">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">El programa</p>
+      <h2 id="programa-title" class="h-section">
+        {PROGRAMA.titulo}
+      </h2>
+      <p class="lead">{PROGRAMA.subtitulo}</p>
+    </div>
+    <ul class="incluye">
+      {PROGRAMA.incluye.map((item, i) => (
+        <li class="incluye-item card" data-reveal style={`--reveal-delay:${(i % 3) * 70}ms`}>
+          <span class="icon-badge">
+            <Icon name={item.icono as IconName} />
+          </span>
+          <h3 class="h-card">{item.titulo}</h3>
+          <p>{item.texto}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="pilares card" data-reveal>
+      <ul class="pilares-list">
+        {PROGRAMA.pilares.map((p) => (
+          <li>
+            <Icon name="check" size={20} strokeWidth={2.5} class="pilar-check" />
+            <span>{p}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="programa-foot" data-reveal>
+      <p class="programa-temas">{PROGRAMA.temas}</p>
+      <p class="programa-planes">{PROGRAMA.planes}</p>
+      <CtaButton lugar="programa" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .incluye {
+    display: grid;
+    grid-auto-rows: 1fr;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 640px) {
+    .incluye {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .incluye {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+
+  .incluye-item {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px;
+  }
+
+  .incluye-item h3 {
+    color: #fff;
+  }
+
+  .incluye-item p {
+    margin: 0;
+    color: var(--color-light-2);
+  }
+
+  .pilares {
+    margin-top: 20px;
+    padding: 24px 28px;
+    background: var(--color-surface-2);
+  }
+
+  .pilares-list {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 900px) {
+    .pilares-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+  }
+
+  .pilares-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.4;
+  }
+
+  .pilares-list :global(.pilar-check) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--color-accent);
+  }
+
+  .programa-foot {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+    margin-top: 48px;
+    max-width: 720px;
+  }
+
+  .programa-foot p {
+    margin: 0;
+  }
+
+  .programa-temas {
+    color: var(--color-light-2);
+  }
+
+  .programa-planes {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 8px !important;
+  }
+</style>

@@ -1,0 +1,121 @@
+---
+/**
+ * Preguntas frecuentes con <details>/<summary>: accesible y funciona sin JavaScript.
+ */
+import Icon from './Icon.astro';
+import { FAQ, FAQ_SUBTITULO, FAQ_TITULO } from '../content/faq';
+
+const enlazar = (texto: string) =>
+  texto.replace(
+    'la política de privacidad',
+    '<a class="link" href="/privacidad">la política de privacidad</a>',
+  );
+---
+
+<section id="dudas" class="section" aria-labelledby="dudas-title">
+  <div class="container-x faq-grid">
+    <div class="section-head faq-head" data-reveal>
+      <p class="eyebrow">Dudas</p>
+      <h2 id="dudas-title" class="h-section">
+        {FAQ_TITULO}
+      </h2>
+      <p class="lead">{FAQ_SUBTITULO}</p>
+    </div>
+    <div class="faq-list" data-reveal>
+      {FAQ.map((item, i) => (
+        <details class="faq-item" id={`duda-${i + 1}`}>
+          <summary class="faq-q">
+            <h3 class="faq-q-text">{item.pregunta}</h3>
+            <span class="faq-icon" aria-hidden="true">
+              <Icon name="plus" size={20} strokeWidth={2.25} />
+            </span>
+          </summary>
+          <div class="faq-a">
+            <p set:html={enlazar(item.respuesta)} />
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-grid {
+    display: grid;
+    gap: 8px;
+  }
+
+  @media (min-width: 1024px) {
+    .faq-grid {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .faq-head {
+      position: sticky;
+      top: calc(var(--header-h) + 32px);
+    }
+  }
+
+  .faq-list {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .faq-q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 64px;
+    padding: 16px 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-q-text {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+  }
+
+  .faq-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 50%;
+    border: 1px solid var(--color-line);
+    color: var(--color-accent-ink);
+    transition: transform 0.3s var(--ease);
+  }
+
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .faq-a {
+    padding: 0 52px 24px 0;
+    color: var(--color-ink-2);
+  }
+
+  .faq-a p {
+    margin: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-icon {
+      transition: none;
+    }
+  }
+</style>

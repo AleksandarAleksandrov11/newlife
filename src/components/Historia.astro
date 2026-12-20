@@ -1,0 +1,146 @@
+---
+import { Picture } from 'astro:assets';
+import AntesDespues from './AntesDespues.astro';
+import CtaButton from './CtaButton.astro';
+import Logo from './Logo.astro';
+import { CONFIG, MOSTRAR_EJEMPLOS } from '../config';
+import { HISTORIA } from '../content/home';
+import { RETRATO } from '../lib/fotos';
+
+const F = CONFIG.fundador;
+---
+
+<section id="historia" class="section" aria-labelledby="historia-title">
+  <div class="container-x historia-grid">
+    <div class="historia-media" data-reveal>
+      {RETRATO ? (
+        <Picture
+          src={RETRATO}
+          alt={`${F.nombre}, fundador de New Life`}
+          formats={['avif', 'webp']}
+          widths={[360, 540, 720, 960]}
+          sizes="(min-width: 1024px) 460px, (min-width: 640px) 70vw, 92vw"
+          loading="lazy"
+          decoding="async"
+          class="retrato"
+        />
+      ) : (
+        <div class="retrato retrato-marca">
+          <Logo variant="apilado" tone="claro" class="retrato-logo" />
+          {MOSTRAR_EJEMPLOS && <span class="tag-ejemplo retrato-tag">Retrato pendiente</span>}
+        </div>
+      )}
+    </div>
+    <div class="historia-copy">
+      <div class="section-head historia-head" data-reveal>
+        <p class="eyebrow">{HISTORIA.antetitulo}</p>
+        <h2 id="historia-title" class="h-section">
+          {HISTORIA.titulo}
+        </h2>
+      </div>
+      <div class="historia-text" data-reveal>
+        {HISTORIA.parrafos.map((p) => (
+          <p>{p}</p>
+        ))}
+      </div>
+      <p class="historia-firma" data-reveal>
+        <strong>{F.nombre}</strong>
+        <span>
+          {F.rol}. {F.credencial}
+        </span>
+      </p>
+      <div data-reveal>
+        <CtaButton lugar="historia" />
+      </div>
+      <AntesDespues />
+    </div>
+  </div>
+</section>
+
+<style>
+  .historia-grid {
+    display: grid;
+    gap: 40px;
+  }
+
+  @media (min-width: 1024px) {
+    .historia-grid {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .historia-media {
+      position: sticky;
+      top: calc(var(--header-h) + 32px);
+    }
+  }
+
+  .historia-media :global(.retrato) {
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .retrato-marca {
+    position: relative;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(circle at 50% 110%, rgb(28 200 216 / 0.35), transparent 60%),
+      var(--color-night);
+    border: 1px solid var(--color-line-dark);
+  }
+
+  .retrato-marca :global(.retrato-logo) {
+    width: 55%;
+    height: auto;
+  }
+
+  .retrato-tag {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+  }
+
+  .historia-copy {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+  }
+
+  .historia-head {
+    margin-bottom: 0;
+  }
+
+  .historia-text {
+    display: grid;
+    gap: 16px;
+    max-width: 640px;
+  }
+
+  .historia-text p {
+    margin: 0;
+    font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+    line-height: 1.6;
+  }
+
+  .historia-text p:last-child {
+    font-weight: 600;
+  }
+
+  .historia-firma {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding-left: 16px;
+    border-left: 3px solid var(--color-accent);
+  }
+
+  .historia-firma span {
+    color: var(--color-ink-2);
+    font-size: 0.9375rem;
+  }
+</style>

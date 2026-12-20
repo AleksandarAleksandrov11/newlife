@@ -1,0 +1,110 @@
+---
+/**
+ * Ilustración de ambiente en SVG (sin fotos): amanecer sobre montañas, al estilo del flyer.
+ * - "sentado": una persona de espaldas sentada en una roca mirando el amanecer (hero).
+ * - "familia": tres personas de espaldas caminando juntas por un sendero (familias).
+ * Son siluetas sin rasgos: no representan a nadie del programa. Decorativa (aria-hidden).
+ */
+interface Props {
+  escena?: 'sentado' | 'familia';
+  class?: string;
+  /** Sufijo único si la misma escena aparece dos veces en la página (ids de los degradados). */
+  uid?: string;
+}
+
+const { escena = 'sentado', class: className, uid = '' } = Astro.props;
+const id = `amb-${escena}${uid}`;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 800 1000"
+  preserveAspectRatio="xMidYMid slice"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#061218"></stop>
+      <stop offset="0.45" stop-color="#0a1f28"></stop>
+      <stop offset="0.66" stop-color="#0f3a44"></stop>
+      <stop offset="0.74" stop-color="#1a6670"></stop>
+    </linearGradient>
+    <radialGradient id={`${id}-glow`} cx="0.62" cy="0.66" r="0.55">
+      <stop offset="0" stop-color="#8ff1f8" stop-opacity="0.9"></stop>
+      <stop offset="0.12" stop-color="#1cc8d8" stop-opacity="0.55"></stop>
+      <stop offset="0.4" stop-color="#1cc8d8" stop-opacity="0.12"></stop>
+      <stop offset="1" stop-color="#1cc8d8" stop-opacity="0"></stop>
+    </radialGradient>
+    <radialGradient id={`${id}-sun`} cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f2fdff"></stop>
+      <stop offset="0.6" stop-color="#bff6fb"></stop>
+      <stop offset="1" stop-color="#5fe0ea"></stop>
+    </radialGradient>
+    <linearGradient id={`${id}-mist`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2aa8b4" stop-opacity="0"></stop>
+      <stop offset="0.5" stop-color="#2aa8b4" stop-opacity="0.2"></stop>
+      <stop offset="1" stop-color="#2aa8b4" stop-opacity="0"></stop>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill={`url(#${id}-sky)`}></rect>
+  <rect width="800" height="1000" fill={`url(#${id}-glow)`}></rect>
+  <circle cx="496" cy="664" r="46" fill={`url(#${id}-sun)`} opacity="0.95"></circle>
+
+  <!-- Capas de montañas, de la más lejana a la más cercana -->
+  <path
+    d="M0 690 L90 640 L170 668 L260 610 L340 652 L420 600 L520 660 L600 620 L700 664 L800 630 V1000 H0 Z"
+    fill="#12404a"
+    opacity="0.85"
+  ></path>
+  <rect x="0" y="650" width="800" height="90" fill={`url(#${id}-mist)`}></rect>
+  <path
+    d="M0 744 L120 690 L210 726 L300 676 L410 734 L520 700 L610 742 L720 698 L800 722 V1000 H0 Z"
+    fill="#0c2b34"
+  ></path>
+  <rect x="0" y="720" width="800" height="80" fill={`url(#${id}-mist)`} opacity="0.7"></rect>
+  <path
+    d="M0 810 L140 760 L260 796 L380 768 L480 812 L600 778 L700 806 L800 784 V1000 H0 Z"
+    fill="#081d25"
+  ></path>
+
+  {escena === 'sentado' ? (
+    <g>
+      {/* Roca en primer plano y persona sentada de espaldas */}
+      <path
+        d="M0 1000 V872 C70 850 150 846 220 858 C270 866 300 842 330 838 C380 832 430 846 470 868 C540 904 640 930 800 936 V1000 Z"
+        fill="#040d12"
+      />
+      <g fill="#02080b">
+        <circle cx="352" cy="770" r="15" />
+        <path d="M344 783 h16 v8 h-16 z" />
+        <path d="M317 840 C316 812 322 794 340 790 L364 790 C382 794 388 812 387 840 Z" />
+        <path d="M318 806 C310 820 309 834 314 846 L326 846 C324 832 325 818 330 806 Z" />
+        <path d="M386 806 C394 820 395 834 390 846 L378 846 C380 832 379 818 374 806 Z" />
+      </g>
+    </g>
+  ) : (
+    <g>
+      {/* Sendero y tres personas caminando juntas, de espaldas */}
+      <path
+        d="M0 1000 V880 C120 860 260 866 400 872 C540 878 680 868 800 878 V1000 Z"
+        fill="#040d12"
+      />
+      <path
+        d="M360 1000 C380 940 400 900 410 874 L430 874 C440 900 470 940 520 1000 Z"
+        fill="#0a1d24"
+      />
+      <g fill="#02080b">
+        <circle cx="352" cy="790" r="12" />
+        <path d="M336 806 C338 800 344 798 352 798 C360 798 366 800 368 806 L372 846 L366 880 L356 880 L352 852 L348 880 L338 880 L332 846 Z" />
+        <circle cx="404" cy="784" r="13" />
+        <path d="M386 801 C388 794 395 792 404 792 C413 792 420 794 422 801 L426 846 L420 882 L409 882 L404 852 L399 882 L388 882 L382 846 Z" />
+        <path d="M366 808 L388 806 L388 814 L368 818 Z" />
+        <circle cx="455" cy="796" r="11" />
+        <path d="M440 811 C442 805 448 803 455 803 C462 803 468 805 470 811 L474 848 L468 880 L459 880 L455 854 L451 880 L442 880 L436 848 Z" />
+      </g>
+    </g>
+  )}
+</svg>

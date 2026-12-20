@@ -1,0 +1,27 @@
+{
+  "name": "New Life · Programa online para dejar las adicciones",
+  "short_name": "New Life",
+  "lang": "es",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#061218",
+  "theme_color": "#061218",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+---
+import { ENFOQUE } from '../content/home';
+---
+
+<section id="enfoque" class="section band-white" aria-labelledby="enfoque-title">
+  <div class="container-x">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Nuestro enfoque</p>
+      <h2 id="enfoque-title" class="h-section">
+        {ENFOQUE.titulo}
+      </h2>
+    </div>
+    <ol class="ideas">
+      {ENFOQUE.ideas.map((idea, i) => (
+        <li class="idea card" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+          <p class="idea-label">Se suele pensar</p>
+          <h3 class="h-card idea-myth">«{idea.mito}»</h3>
+          <p class="idea-text">{idea.texto}</p>
+        </li>
+      ))}
+    </ol>
+    <blockquote class="enfoque-quote" data-reveal>
+      <p>{ENFOQUE.destacado}</p>
+    </blockquote>
+  </div>
+</section>
+
+<style>
+  .ideas {
+    display: grid;
+    grid-auto-rows: 1fr;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 900px) {
+    .ideas {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+
+  .idea {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px;
+    background: var(--color-paper);
+  }
+
+  .idea-label {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-2);
+  }
+
+  .idea-myth {
+    font-size: 1.375rem;
+    color: var(--color-ink);
+  }
+
+  .idea-text {
+    margin: 0;
+    color: var(--color-ink-2);
+  }
+
+  .enfoque-quote {
+    margin: 56px 0 0;
+    padding: 0 0 0 24px;
+    border-left: 4px solid var(--color-accent);
+    max-width: 860px;
+  }
+
+  .enfoque-quote p {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+</style>
