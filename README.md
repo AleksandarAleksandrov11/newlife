@@ -8,16 +8,16 @@ Se indexa en Google. No tiene formularios, base de datos, Meta Pixel, Google Ana
 
 ## Stack
 
-| Pieza | Elección |
-| --- | --- |
-| Framework | Astro 5 estático, TypeScript `strict` |
-| Estilos | Tailwind CSS v4 (`@tailwindcss/vite`), tokens en `src/styles/global.css` |
-| Despliegue | Vercel (`@astrojs/vercel`); `@astrojs/node` solo para el QA local |
-| JS | TypeScript sin framework (banner de cookies, calendario, cabecera, barra móvil, apariciones) |
-| Fuentes | Outfit (titulares) e Inter (texto), autoalojadas, con respaldo de métrica ajustada |
-| Iconos | `@lucide/astro` |
-| Medición | Vercel Web Analytics y Speed Insights (sin cookies), solo en producción |
-| Calidad | ESLint, Prettier, `astro check`, Playwright, axe-core, Lighthouse |
+| Pieza      | Elección                                                                                     |
+| ---------- | -------------------------------------------------------------------------------------------- |
+| Framework  | Astro 5 estático, TypeScript `strict`                                                        |
+| Estilos    | Tailwind CSS v4 (`@tailwindcss/vite`), tokens en `src/styles/global.css`                     |
+| Despliegue | Vercel (`@astrojs/vercel`); `@astrojs/node` solo para el QA local                            |
+| JS         | TypeScript sin framework (banner de cookies, calendario, cabecera, barra móvil, apariciones) |
+| Fuentes    | Outfit (titulares) e Inter (texto), autoalojadas, con respaldo de métrica ajustada           |
+| Iconos     | `@lucide/astro`                                                                              |
+| Medición   | Vercel Web Analytics y Speed Insights (sin cookies), solo en producción                      |
+| Calidad    | ESLint, Prettier, `astro check`, Playwright, axe-core, Lighthouse                            |
 
 ## Comandos
 
@@ -57,11 +57,11 @@ qa/                     Capturas e informes de Lighthouse
 
 Ver `.env.example`. En Vercel:
 
-| Variable | Para qué |
-| --- | --- |
-| `SITE_URL` | `https://newlifesalud.com` (canonical, sitemap, OG). Es también el valor por defecto |
-| `PUBLIC_GSC_VERIFICATION` | Opcional. Valor de la meta de verificación de Google Search Console |
-| `PUBLIC_BING_VERIFICATION` | Opcional. Valor de la meta de verificación de Bing |
+| Variable                   | Para qué                                                                             |
+| -------------------------- | ------------------------------------------------------------------------------------ |
+| `SITE_URL`                 | `https://newlifesalud.com` (canonical, sitemap, OG). Es también el valor por defecto |
+| `PUBLIC_GSC_VERIFICATION`  | Opcional. Valor de la meta de verificación de Google Search Console                  |
+| `PUBLIC_BING_VERIFICATION` | Opcional. Valor de la meta de verificación de Bing                                   |
 
 `VERCEL_ENV` la pone Vercel sola. Con `production` se ocultan los ejemplos y se activa la analítica.
 
@@ -102,12 +102,12 @@ No añadas reseñas ni `aggregateRating` al JSON-LD.
 
 ## Dominio newlifesalud.com en Vercel
 
-1. Vercel → proyecto → *Settings → Domains*: añade `newlifesalud.com` y `www.newlifesalud.com`.
+1. Vercel → proyecto → _Settings → Domains_: añade `newlifesalud.com` y `www.newlifesalud.com`.
 2. En el DNS del dominio: registro `A` de `@` a `76.76.21.21` y `CNAME` de `www` a
    `cname.vercel-dns.com` (o los valores que muestre Vercel).
 3. Marca `newlifesalud.com` como principal y `www` como redirección permanente (308) a él.
    `vercel.json` incluye además una redirección de `www` al apex como respaldo.
-4. Variable `SITE_URL=https://newlifesalud.com` en *Production*.
+4. Variable `SITE_URL=https://newlifesalud.com` en _Production_.
 5. Da de alta el dominio en Google Search Console y Bing (por DNS o con las variables de
    verificación) y envía `https://newlifesalud.com/sitemap.xml`.
 

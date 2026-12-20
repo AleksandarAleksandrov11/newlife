@@ -271,7 +271,9 @@ test.describe('Sin JavaScript', () => {
     await expect(page.getByRole('link', { name: /Abrir en Google Calendar/ })).toBeVisible();
     // La barra móvil se ve y el body reserva su alto (sin JS también).
     await expect(page.locator('[data-sticky]')).toBeVisible();
-    const pad = await page.evaluate(() => parseFloat(getComputedStyle(document.body).paddingBottom));
+    const pad = await page.evaluate(() =>
+      parseFloat(getComputedStyle(document.body).paddingBottom),
+    );
     expect(pad).toBeGreaterThanOrEqual(70);
     await expect(page.locator('#cookie-banner')).toBeHidden();
     await ctx.close();
