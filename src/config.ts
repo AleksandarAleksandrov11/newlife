@@ -40,8 +40,8 @@ export const CONFIG = {
 
   fundador: {
     /**
-     * Nombre visible en la web. Titular legal: César Iván Millán Luna. El onboarding dice «César»
-     * e Instagram «Iván Millán». Se cambia solo aquí.
+     * Nombre visible en la web, confirmado por el cliente. Titular legal (solo en los datos legales):
+     * César Iván Millán Luna. Se cambia solo aquí.
      */
     nombre: 'Iván Millán',
     rol: 'Fundador de New Life',
