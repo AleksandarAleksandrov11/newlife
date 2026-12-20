@@ -19,7 +19,9 @@ import { CTA } from '../config';
     position: fixed;
     left: 0;
     right: 0;
-    bottom: var(--cb-h, 0px);
+    bottom: 0;
+    /* Encima del banner de cookies. Con transform, no con bottom: así no cuenta como CLS. */
+    transform: translateY(calc(-1 * var(--cb-h, 0px)));
     z-index: 60;
     padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
     background: rgb(6 18 24 / 0.92);
@@ -29,10 +31,6 @@ import { CTA } from '../config';
     transition:
       transform 0.3s var(--ease),
       opacity 0.3s var(--ease);
-  }
-
-  :global(html[data-cookie-banner='open']) .sticky-cta {
-    padding-bottom: 10px;
   }
 
   .sticky-cta.is-hidden {

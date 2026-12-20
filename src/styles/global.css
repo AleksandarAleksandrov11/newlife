@@ -433,7 +433,7 @@
     --sticky-h: calc(76px + env(safe-area-inset-bottom));
   }
 
-  body.has-sticky {
+  body:has([data-sticky]) {
     padding-bottom: var(--sticky-h);
   }
 }

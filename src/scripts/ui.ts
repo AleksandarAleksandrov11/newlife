@@ -41,7 +41,6 @@ if (header) {
 // --- Barra CTA móvil: oculta mientras el CTA del hero o #reservar están a la vista ----------
 const sticky = document.querySelector<HTMLElement>('[data-sticky]');
 if (sticky) {
-  document.body.classList.add('has-sticky');
   const targets = [
     document.querySelector('[data-cta="hero"]'),
     document.getElementById('reservar'),

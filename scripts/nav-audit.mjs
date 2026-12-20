@@ -167,7 +167,7 @@ for (const bName of names) {
         const heights = await page.evaluate(() => document.documentElement.scrollHeight);
         for (let y = 0; y < heights; y += Math.round(viewport.height * 0.8)) {
           await page.evaluate((yy) => window.scrollTo({ top: yy, behavior: 'instant' }), y);
-          await page.waitForTimeout(120);
+          await page.waitForTimeout(400); // fin de transiciones (barra móvil: 300 ms)
           const covered = await page.evaluate(() => {
             const out = [];
             const vw = innerWidth;
