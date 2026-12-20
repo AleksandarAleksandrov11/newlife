@@ -8,7 +8,7 @@ validar, contenido de ejemplo y fotos que faltan).
 | Carpeta `_brief/` (flyer y retrato) | Logo, colores, retrato | Cliente | **No estaba en el repositorio.** Logo y colores se hicieron a partir de la descripción del flyer |
 | Nombre visible del fundador | `src/config.ts` → `fundador.nombre` (Mi historia, JSON-LD, `alt` del retrato, llms.txt) | Cliente | Puesto «Iván Millán». Titular legal: César Iván Millán Luna. Confirmar con qué nombre quiere aparecer |
 | Titular legal (nombre, NIF, domicilio) | `src/config.ts` → `legal` (aviso legal, privacidad, footer) | Cliente | **Recibido** (César Iván Millán Luna · 47289417Z · C/ Fraternidad, n.º 2, 45600 Talavera de la Reina). Revisar que «(Toledo)» y el formato del domicilio son correctos |
-| Retrato del fundador | `src/assets/fundador/retrato.jpg` (Mi historia) | Cliente | Falta. Mientras, se muestra una composición con el logo |
+| Fotos del fundador | `src/assets/fundador/retrato.webp` (hero) y `espalda.webp` (Mi historia) | Cliente | Recibidas. Las de antes y después siguen siendo marcadores de ejemplo (solo local y Preview) |
 | Fotos reales de antes y hoy (con autorización) | `src/assets/fundador/antes.jpg` y `despues.jpg` | Cliente | Faltan. En local y Preview se ven marcadores «Ejemplo»; en producción la pieza no aparece |
 | Testimonios reales con autorización por escrito | `src/content/testimonios.ts` (`ejemplo: false`) | Cliente | Faltan. Hay 8 de ejemplo, ocultos en producción |
 | Texto [VALIDAR] · Enfoque: «Por internet no puede funcionar» | `src/content/home.ts` | Cliente | Por aprobar |

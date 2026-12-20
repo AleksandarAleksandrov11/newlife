@@ -84,7 +84,7 @@ ${body}
 // «new life» en cursiva: Outfit 800 inclinada 12°.
 const SKEW = Math.tan((12 * Math.PI) / 180);
 function wordmark(color, size, x, baseline) {
-  const t = textPath(outfit800, 'new life', size, -size * 0.01);
+  const t = textPath(outfit800, 'NEW LIFE', size, size * 0.05);
   // skewX desplaza hacia la derecha lo que está por encima de la línea base: se compensa.
   return {
     width: t.width,
@@ -94,8 +94,8 @@ function wordmark(color, size, x, baseline) {
 
 // Logo completo apilado (monograma encima, «new life» debajo), como en el flyer.
 function stacked(monoColor, textColor, id) {
-  const size = 46;
-  const probe = textPath(outfit800, 'new life', size, -size * 0.01);
+  const size = 36;
+  const probe = textPath(outfit800, 'NEW LIFE', size, size * 0.05);
   const W = Math.ceil(Math.max(probe.width + size * 0.73 * SKEW, MONO_W)) + 8;
   const monoX = (W - MONO_W) / 2;
   const baseline = MONO_H + 14 + size * 0.73;
@@ -107,11 +107,11 @@ function stacked(monoColor, textColor, id) {
 
 // Logo horizontal (para la cabecera): monograma a la izquierda y «new life» a la derecha.
 function horizontal(monoColor, textColor, id) {
-  const size = 50;
+  const size = 42;
   const scale = 0.62;
   const monoW = MONO_W * scale;
   const monoH = MONO_H * scale;
-  const t = textPath(outfit800, 'new life', size, -size * 0.01);
+  const t = textPath(outfit800, 'NEW LIFE', size, size * 0.05);
   const gap = 14;
   const capH = size * 0.73;
   const H = Math.ceil(monoH);

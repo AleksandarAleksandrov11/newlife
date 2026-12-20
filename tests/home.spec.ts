@@ -18,7 +18,7 @@ test.describe('Consentimiento y calendario', () => {
     await expect(page.locator('#cookie-banner')).toBeVisible();
     await page.locator('#reservar').scrollIntoViewIfNeeded();
     await page.waitForTimeout(800);
-    expect(page.locator('#reservar iframe')).toHaveCount(0);
+    await expect(page.locator('#reservar iframe')).toHaveCount(0);
     expect(externas.filter((u) => /google|gstatic/.test(u))).toEqual([]);
   });
 
@@ -268,7 +268,9 @@ test.describe('Sin JavaScript', () => {
     await page.locator('[data-cta="hero"]').click();
     await page.waitForTimeout(600);
     expect(page.url()).toContain('#reservar');
-    await expect(page.getByRole('link', { name: /Abrir en Google Calendar/ })).toBeVisible();
+    await expect(
+      page.getByRole('link', { name: /Abrir en Google Calendar/ }).first(),
+    ).toBeVisible();
     // La barra móvil se ve y el body reserva su alto (sin JS también).
     await expect(page.locator('[data-sticky]')).toBeVisible();
     const pad = await page.evaluate(() =>

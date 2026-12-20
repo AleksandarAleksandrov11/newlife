@@ -29,7 +29,6 @@ import { PASOS } from '../content/home';
       ))}
     </ol>
     <div class="pasos-foot" data-reveal>
-      <p>{PASOS.nota}</p>
       <CtaButton lugar="como-funciona" />
     </div>
   </div>
@@ -48,12 +47,14 @@ import { PASOS } from '../content/home';
 
   .steps::before {
     content: '';
+    transform-origin: top left;
+    animation: trazo 1.4s var(--ease) both;
     position: absolute;
     left: 27px;
     top: 28px;
     bottom: 28px;
     width: 2px;
-    background: linear-gradient(var(--color-accent), rgb(28 200 216 / 0.15));
+    background: linear-gradient(var(--color-accent), rgb(28 200 216 / 0.4));
   }
 
   .step {
@@ -104,7 +105,7 @@ import { PASOS } from '../content/home';
       bottom: auto;
       width: auto;
       height: 2px;
-      background: linear-gradient(90deg, var(--color-accent), rgb(28 200 216 / 0.15));
+      background: linear-gradient(90deg, var(--color-accent), rgb(28 200 216 / 0.4));
     }
 
     .step {
@@ -112,8 +113,44 @@ import { PASOS } from '../content/home';
       gap: 24px;
     }
 
+    .step {
+      grid-template-rows: 56px auto;
+      align-content: start;
+    }
+
     .step-body {
       padding-top: 0;
+      align-content: start;
+      grid-template-rows: auto 1fr;
+    }
+
+    .step-body :global(.h-card) {
+      margin: 0;
+    }
+  }
+
+  @keyframes trazo {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .steps::before {
+      transform-origin: left center;
+      animation-name: trazo-x;
+    }
+  }
+
+  @keyframes trazo-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .steps::before {
+      animation: none;
     }
   }
 
@@ -122,11 +159,5 @@ import { PASOS } from '../content/home';
     gap: 20px;
     justify-items: start;
     margin-top: 56px;
-  }
-
-  .pasos-foot p {
-    margin: 0;
-    color: var(--color-ink-2);
-    font-size: 0.9375rem;
   }
 </style>

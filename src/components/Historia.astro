@@ -1,34 +1,26 @@
 ---
-import { Picture } from 'astro:assets';
+import Foto from './Foto.astro';
 import AntesDespues from './AntesDespues.astro';
 import CtaButton from './CtaButton.astro';
-import Logo from './Logo.astro';
-import { CONFIG, MOSTRAR_EJEMPLOS } from '../config';
-import { HISTORIA } from '../content/home';
-import { RETRATO } from '../lib/fotos';
+import { CONFIG } from '../config';
+import { HISTORIA, FOTOS } from '../content/home';
+import { ESPALDA } from '../lib/fotos';
 
 const F = CONFIG.fundador;
 ---
 
 <section id="historia" class="section" aria-labelledby="historia-title">
   <div class="container-x historia-grid">
-    <div class="historia-media" data-reveal>
-      {RETRATO ? (
-        <Picture
-          src={RETRATO}
-          alt={`${F.nombre}, fundador de New Life`}
-          formats={['avif', 'webp']}
-          widths={[360, 540, 720, 960]}
+    <div class="historia-media" data-reveal="left">
+      {ESPALDA && (
+        <Foto
+          src={ESPALDA}
+          alt={FOTOS.espalda}
           sizes="(min-width: 1024px) 460px, (min-width: 640px) 70vw, 92vw"
-          loading="lazy"
-          decoding="async"
+          widths={[360, 540, 720, 960]}
           class="retrato"
+          position="50% 30%"
         />
-      ) : (
-        <div class="retrato retrato-marca">
-          <Logo variant="apilado" tone="claro" class="retrato-logo" />
-          {MOSTRAR_EJEMPLOS && <span class="tag-ejemplo retrato-tag">Retrato pendiente</span>}
-        </div>
       )}
     </div>
     <div class="historia-copy">
@@ -77,32 +69,12 @@ const F = CONFIG.fundador;
   }
 
   .historia-media :global(.retrato) {
+    border-radius: var(--radius);
     width: 100%;
     max-width: 480px;
     aspect-ratio: 4 / 5;
     object-fit: cover;
     border-radius: var(--radius);
-  }
-
-  .retrato-marca {
-    position: relative;
-    display: grid;
-    place-items: center;
-    background:
-      radial-gradient(circle at 50% 110%, rgb(28 200 216 / 0.35), transparent 60%),
-      var(--color-night);
-    border: 1px solid var(--color-line-dark);
-  }
-
-  .retrato-marca :global(.retrato-logo) {
-    width: 55%;
-    height: auto;
-  }
-
-  .retrato-tag {
-    position: absolute;
-    top: 16px;
-    left: 16px;
   }
 
   .historia-copy {

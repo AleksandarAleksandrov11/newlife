@@ -1,7 +1,9 @@
 ---
 import Icon, { type IconName } from './Icon.astro';
 import CtaButton from './CtaButton.astro';
-import { PROGRAMA } from '../content/home';
+import Foto from './Foto.astro';
+import { PROGRAMA, FOTOS } from '../content/home';
+import cima from '../assets/stock/cima.jpg';
 ---
 
 <section id="programa" class="section band-dark programa" aria-labelledby="programa-title">
@@ -15,7 +17,7 @@ import { PROGRAMA } from '../content/home';
     </div>
     <ul class="incluye">
       {PROGRAMA.incluye.map((item, i) => (
-        <li class="incluye-item card" data-reveal style={`--reveal-delay:${(i % 3) * 70}ms`}>
+        <li class="incluye-item card" data-reveal="zoom" style={`--reveal-delay:${(i % 3) * 70}ms`}>
           <span class="icon-badge">
             <Icon name={item.icono as IconName} />
           </span>
@@ -25,21 +27,31 @@ import { PROGRAMA } from '../content/home';
       ))}
     </ul>
 
-    <div class="pilares card" data-reveal>
-      <ul class="pilares-list">
-        {PROGRAMA.pilares.map((p) => (
-          <li>
-            <Icon name="check" size={20} strokeWidth={2.5} class="pilar-check" />
-            <span>{p}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul class="pilares">
+      {PROGRAMA.pilares.map((p, i) => (
+        <li class="pilar" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+          <Icon name={p.icono as IconName} size={26} class="pilar-icon" />
+          <p>
+            <strong>{p.titulo}</strong>
+            <span>{p.texto}</span>
+          </p>
+        </li>
+      ))}
+    </ul>
 
     <div class="programa-foot" data-reveal>
       <p class="programa-temas">{PROGRAMA.temas}</p>
-      <p class="programa-planes">{PROGRAMA.planes}</p>
       <CtaButton lugar="programa" />
+    </div>
+    <div class="programa-foto" data-reveal="zoom" aria-hidden="false">
+      <Foto
+        src={cima}
+        alt={FOTOS.cima}
+        sizes="(min-width: 1120px) 1120px, 100vw"
+        widths={[640, 960, 1280, 1600]}
+        parallax
+        position="50% 50%"
+      />
     </div>
   </div>
 </section>
@@ -84,39 +96,63 @@ import { PROGRAMA } from '../content/home';
   }
 
   .pilares {
-    margin-top: 20px;
-    padding: 24px 28px;
-    background: var(--color-surface-2);
-  }
-
-  .pilares-list {
     display: grid;
     gap: 14px;
-    margin: 0;
+    margin: 20px 0 0;
     padding: 0;
     list-style: none;
   }
 
-  @media (min-width: 900px) {
-    .pilares-list {
+  @media (min-width: 768px) {
+    .pilares {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
+      grid-auto-rows: 1fr;
+      gap: 20px;
     }
   }
 
-  .pilares-list li {
+  .pilar {
     display: flex;
-    gap: 12px;
+    gap: 16px;
     align-items: flex-start;
-    font-weight: 600;
-    color: #fff;
-    line-height: 1.4;
+    padding: 24px 26px;
+    border: 1px solid rgb(28 200 216 / 0.35);
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, rgb(28 200 216 / 0.14), rgb(28 200 216 / 0.03));
   }
 
-  .pilares-list :global(.pilar-check) {
+  .pilar :global(.pilar-icon) {
     flex: none;
-    margin-top: 2px;
     color: var(--color-accent);
+    margin-top: 2px;
+  }
+
+  .pilar p {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+  }
+
+  .pilar strong {
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    color: #fff;
+  }
+
+  .pilar span {
+    color: var(--color-light-2);
+    line-height: 1.45;
+  }
+
+  .programa-foto {
+    margin-top: 56px;
+    height: clamp(240px, 36vw, 420px);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .programa-foto :global(.foto) {
+    height: 100%;
   }
 
   .programa-foot {
@@ -133,12 +169,5 @@ import { PROGRAMA } from '../content/home';
 
   .programa-temas {
     color: var(--color-light-2);
-  }
-
-  .programa-planes {
-    font-size: 1.1875rem;
-    font-weight: 600;
-    color: #fff;
-    margin-bottom: 8px !important;
   }
 </style>

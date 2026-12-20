@@ -421,9 +421,72 @@
     transition-delay: var(--reveal-delay, 0ms);
   }
 
+  .js [data-reveal='left'] {
+    transform: translateX(-36px);
+  }
+
+  .js [data-reveal='right'] {
+    transform: translateX(36px);
+  }
+
+  .js [data-reveal='zoom'] {
+    transform: scale(0.94);
+  }
+
   .js [data-reveal].is-visible {
     opacity: 1;
     transform: none;
+  }
+
+  /* Elevación suave de las tarjetas (propiedad `translate`: no choca con `transform`). */
+  .card,
+  .pilar {
+    transition:
+      translate 0.3s var(--ease),
+      box-shadow 0.3s var(--ease),
+      border-color 0.3s var(--ease);
+  }
+
+  .card:hover,
+  .pilar:hover {
+    translate: 0 -4px;
+    box-shadow: 0 24px 40px -28px rgb(6 18 24 / 0.45);
+  }
+
+  /* Pulso suave en el botón principal. */
+  .btn-pulse {
+    animation: btn-pulse 2.8s ease-out infinite;
+  }
+
+  @keyframes btn-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgb(28 200 216 / 0.55);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 16px rgb(28 200 216 / 0);
+    }
+  }
+}
+
+/* Parallax suave de las fotos, solo donde el navegador lo soporta y se permite movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .parallax :global(img),
+    .parallax img {
+      height: 118%;
+      animation: parallax linear both;
+      animation-timeline: view();
+    }
+
+    @keyframes parallax {
+      from {
+        transform: translateY(-9%);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
   }
 }
 

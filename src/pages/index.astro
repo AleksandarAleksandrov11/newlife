@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import Claves from '../components/Claves.astro';
 import Reconoces from '../components/Reconoces.astro';
 import Enfoque from '../components/Enfoque.astro';
 import Programa from '../components/Programa.astro';
@@ -12,6 +11,7 @@ import Historia from '../components/Historia.astro';
 import Testimonios from '../components/Testimonios.astro';
 import Faq from '../components/Faq.astro';
 import Reservar from '../components/Reservar.astro';
+import Cierre from '../components/Cierre.astro';
 import Footer from '../components/Footer.astro';
 import StickyCta from '../components/StickyCta.astro';
 import { buildJsonLd } from '../lib/jsonld';
@@ -24,7 +24,7 @@ import { buildJsonLd } from '../lib/jsonld';
   <Header />
   <main id="contenido" tabindex="-1">
     <Hero />
-    <Claves />
+    <Reservar />
     <Reconoces />
     <Enfoque />
     <Programa />
@@ -33,7 +33,7 @@ import { buildJsonLd } from '../lib/jsonld';
     <Historia />
     <Testimonios />
     <Faq />
-    <Reservar />
+    <Cierre />
   </main>
   <Footer />
   <StickyCta />

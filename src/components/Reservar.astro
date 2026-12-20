@@ -1,8 +1,8 @@
 ---
 /**
- * Cierre con la reserva. El iframe del Calendar NO está en el HTML: lo inserta
+ * Reserva, justo después del hero. El iframe del Calendar NO está en el HTML: lo inserta
  * scripts/calendar.ts solo tras aceptar las cookies o al pulsar «Cargar calendario».
- * El enlace alternativo para abrir la agenda en otra pestaña está siempre visible.
+ * El enlace para abrir la agenda en otra pestaña está siempre visible.
  */
 import Icon from './Icon.astro';
 import { CONFIG } from '../config';
@@ -11,32 +11,42 @@ import { RESERVAR } from '../content/home';
 const cal = CONFIG.calendario;
 ---
 
-<section id="reservar" class="section band-dark reservar" aria-labelledby="reservar-title">
-  <div class="container-x reservar-grid">
-    <div class="reservar-copy">
+<section id="reservar" class="section reservar" aria-labelledby="reservar-title">
+  <div class="container-x">
+    <div class="reservar-head" data-reveal>
       <p class="eyebrow">Primera llamada</p>
       <h2 id="reservar-title" class="h-section">
         {RESERVAR.titulo}
       </h2>
       <p class="lead">{RESERVAR.subtitulo}</p>
-      <h3 class="reservar-que">{RESERVAR.queTitulo}</h3>
-      <ol class="reservar-puntos">
-        {RESERVAR.puntos.map((p, i) => (
-          <li>
-            <span class="reservar-num" aria-hidden="true">
-              {i + 1}
-            </span>
-            <span>{p}</span>
-          </li>
-        ))}
-      </ol>
-      <p class="reservar-micro">
-        <Icon name="lock" size={18} />
-        <span>{RESERVAR.micro}</span>
-      </p>
     </div>
 
-    <div class="reservar-cal">
+    <div class="cal-shell" data-reveal="zoom">
+      <div class="cal-bar">
+        <span class="icon-badge cal-icon">
+          <Icon name="calendar-check" size={24} />
+        </span>
+        <div class="cal-bar-text">
+          <p class="cal-name">{cal.nombre}</p>
+          <p class="cal-meta">
+            <span>{CONFIG.llamada.minutos} minutos</span>
+            <span>Gratis</span>
+            <span>Videollamada</span>
+          </p>
+        </div>
+        <a
+          class="cal-external"
+          href={cal.enlace}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cta="calendario-externo"
+        >
+          <span>{RESERVAR.abrir}</span>
+          <Icon name="external-link" size={16} />
+          <span class="sr-only"> (se abre en una pestaña nueva)</span>
+        </a>
+      </div>
+
       <div
         class="cal-card"
         data-calendar
@@ -44,201 +54,254 @@ const cal = CONFIG.calendario;
         data-title={RESERVAR.calendarioTitulo}
       >
         <div class="cal-placeholder" data-calendar-placeholder>
-          <span class="icon-badge cal-icon">
-            <Icon name="calendar-check" size={28} />
-          </span>
-          <p class="cal-name">
-            {cal.nombre} · {CONFIG.llamada.minutos} min
-          </p>
-          <p class="cal-aviso">{RESERVAR.aviso}</p>
-          <div class="cal-actions">
+          <div class="cal-skeleton" aria-hidden="true">
+            {Array.from({ length: 35 }, (_, i) => (
+              <span style={`--i:${i}`} />
+            ))}
+          </div>
+          <div class="cal-cta">
+            <p class="cal-cta-title">Elige el día y la hora</p>
+            <p class="cal-aviso">{RESERVAR.aviso}</p>
             <button type="button" class="btn btn-primary cal-load" data-calendar-load hidden>
               {RESERVAR.cargar}
             </button>
-            <a
-              class="btn btn-ghost cal-open"
-              href={cal.enlace}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cta="calendario-externo"
-            >
-              <span>{RESERVAR.abrir}</span>
-              <Icon name="external-link" size={18} />
-              <span class="sr-only"> (se abre en una pestaña nueva)</span>
-            </a>
+            <noscript>
+              <a
+                class="btn btn-primary"
+                href={cal.enlace}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {RESERVAR.abrir}
+              </a>
+            </noscript>
           </div>
-          <noscript>
-            <p class="cal-noscript">
-              Sin JavaScript no podemos mostrar el calendario aquí. Ábrelo en Google Calendar con el
-              botón de arriba.
-            </p>
-          </noscript>
         </div>
       </div>
-      <p class="cal-alt">
-        <a href={cal.enlace} target="_blank" rel="noopener noreferrer" class="link">
-          {RESERVAR.abrirPestana}
-          <span class="sr-only"> (se abre en una pestaña nueva)</span>
-        </a>
+    </div>
+
+    <p class="cal-alt">
+      <a href={cal.enlace} target="_blank" rel="noopener noreferrer" class="link">
+        {RESERVAR.abrirPestana}
+        <span class="sr-only"> (se abre en una pestaña nueva)</span>
+      </a>
+    </p>
+
+    <div class="que-pasa">
+      <h3 class="que-titulo" data-reveal>
+        {RESERVAR.queTitulo}
+      </h3>
+      <ol class="que-lista">
+        {RESERVAR.puntos.map((p, i) => (
+          <li class="que-item card" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+            <span class="que-num" aria-hidden="true">
+              {i + 1}
+            </span>
+            <span>{p}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="reservar-micro" data-reveal>
+        <Icon name="lock" size={18} />
+        <span>{RESERVAR.micro}</span>
       </p>
     </div>
   </div>
 </section>
 
 <style>
-  .reservar-grid {
-    display: grid;
-    gap: 40px;
+  .reservar {
+    position: relative;
+    background: var(--color-paper);
+    padding-top: 56px;
   }
 
   @media (min-width: 1024px) {
-    .reservar-grid {
-      grid-template-columns: 0.8fr 1.2fr;
-      gap: 64px;
-      align-items: start;
+    .reservar {
+      padding-top: 88px;
     }
   }
 
-  .reservar-copy {
-    display: grid;
-    gap: 18px;
-    align-content: start;
-  }
-
-  .reservar-copy .lead {
-    margin: 0;
-  }
-
-  .reservar-que {
-    margin-top: 12px;
-    font-size: 1.125rem;
-    font-weight: 700;
-    color: #fff;
-  }
-
-  .reservar-puntos {
+  .reservar-head {
     display: grid;
     gap: 14px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .reservar-puntos li {
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    color: var(--color-light);
-  }
-
-  .reservar-num {
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    flex: none;
-    border-radius: 50%;
-    background: rgb(28 200 216 / 0.14);
-    color: var(--color-accent);
-    font-weight: 700;
-    font-size: 0.9375rem;
-  }
-
-  .reservar-micro {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 8px 0 0;
-    color: var(--color-light-2);
-    font-size: 0.9375rem;
-  }
-
-  .reservar-micro :global(svg) {
-    color: var(--color-accent);
-  }
-
-  .cal-card {
-    overflow: hidden;
-    border: 1px solid var(--color-line-dark);
-    border-radius: var(--radius);
-    background: var(--color-surface);
-    min-height: 700px;
-  }
-
-  @media (min-width: 1024px) {
-    .cal-card {
-      min-height: 760px;
-    }
-  }
-
-  .cal-card.is-loaded {
-    background: #fff;
-  }
-
-  .cal-card :global(iframe) {
-    display: block;
-    width: 100%;
-    height: 700px;
-    border: 0;
-  }
-
-  @media (min-width: 1024px) {
-    .cal-card :global(iframe) {
-      height: 760px;
-    }
-  }
-
-  .cal-placeholder {
-    display: grid;
-    gap: 16px;
     justify-items: center;
-    align-content: center;
-    min-height: inherit;
-    padding: 40px 24px;
+    max-width: 720px;
+    margin: 0 auto 40px;
     text-align: center;
   }
 
+  .reservar-head .lead {
+    margin: 0;
+  }
+
+  /* --- Tarjeta del calendario ----------------------------------------------------------- */
+  .cal-shell {
+    --cal-h: 960px;
+    max-width: 1040px;
+    margin-inline: auto;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 28px;
+    background: var(--color-white);
+    box-shadow:
+      0 40px 80px -40px rgb(6 18 24 / 0.35),
+      0 0 0 6px rgb(28 200 216 / 0.07);
+  }
+
+  @media (min-width: 768px) {
+    .cal-shell {
+      --cal-h: 860px;
+    }
+  }
+
+  .cal-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--color-night);
+    color: var(--color-light);
+    flex-wrap: wrap;
+  }
+
   .cal-icon {
-    width: 64px;
-    height: 64px;
-    border-radius: 20px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .cal-bar-text {
+    flex: 1;
+    min-width: 0;
   }
 
   .cal-name {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 1.375rem;
+    font-size: 1.125rem;
     font-weight: 700;
     color: #fff;
+    line-height: 1.2;
+  }
+
+  .cal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 0;
+    margin: 4px 0 0;
+    font-size: 0.8125rem;
+    color: var(--color-light-2);
+  }
+
+  .cal-meta span + span::before {
+    content: '·';
+    margin: 0 8px;
+    color: var(--color-accent);
+  }
+
+  .cal-external {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid rgb(242 248 250 / 0.3);
+    border-radius: 999px;
+    color: var(--color-light);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s var(--ease);
+  }
+
+  .cal-external:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  .cal-card {
+    position: relative;
+    min-height: var(--cal-h);
+    background: var(--color-white);
+  }
+
+  .cal-card :global(iframe) {
+    display: block;
+    width: 100%;
+    height: var(--cal-h);
+    border: 0;
+    background: #fff;
+  }
+
+  /* --- Antes de cargar: calendario de muestra difuminado + botón ------------------------- */
+  .cal-placeholder {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: var(--cal-h);
+    padding: 24px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 0%, rgb(28 200 216 / 0.12), transparent 55%), var(--color-paper);
+  }
+
+  .cal-skeleton {
+    position: absolute;
+    inset: 40px 6% auto;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 14px;
+    max-width: 640px;
+    margin-inline: auto;
+    filter: blur(2px);
+    opacity: 0.8;
+  }
+
+  .cal-skeleton span {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: rgb(28 200 216 / 0.16);
+    animation: skel 3.2s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 70ms);
+  }
+
+  .cal-skeleton span:nth-child(7n + 6),
+  .cal-skeleton span:nth-child(7n) {
+    background: rgb(11 26 34 / 0.06);
+  }
+
+  @keyframes skel {
+    50% {
+      background: rgb(28 200 216 / 0.38);
+    }
+  }
+
+  .cal-cta {
+    position: relative;
+    display: grid;
+    gap: 14px;
+    justify-items: center;
+    max-width: 380px;
+    padding: 32px 28px;
+    border: 1px solid var(--color-line);
+    border-radius: 24px;
+    background: rgb(255 255 255 / 0.92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    text-align: center;
+    box-shadow: 0 24px 60px -30px rgb(6 18 24 / 0.4);
+  }
+
+  .cal-cta-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
   }
 
   .cal-aviso {
     margin: 0;
-    max-width: 36ch;
-    color: var(--color-light-2);
-    font-size: 0.9375rem;
-  }
-
-  .cal-actions {
-    display: grid;
-    gap: 12px;
-    width: 100%;
-    max-width: 320px;
-    margin-top: 8px;
-  }
-
-  .cal-actions .btn {
-    width: 100%;
-  }
-
-  .cal-actions .btn-ghost {
-    color: var(--color-light);
-    border-color: rgb(242 248 250 / 0.5);
-  }
-
-  .cal-noscript {
-    margin: 0;
-    color: var(--color-light-2);
+    color: var(--color-ink-2);
     font-size: 0.875rem;
   }
 
@@ -252,5 +315,75 @@ const cal = CONFIG.calendario;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+  }
+
+  /* --- Qué pasa en la llamada ----------------------------------------------------------- */
+  .que-pasa {
+    display: grid;
+    gap: 18px;
+    justify-items: center;
+    max-width: 1040px;
+    margin: 40px auto 0;
+  }
+
+  .que-titulo {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .que-lista {
+    display: grid;
+    gap: 14px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 768px) {
+    .que-lista {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+    }
+  }
+
+  .que-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 20px 22px;
+    font-weight: 500;
+  }
+
+  .que-num {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--color-night);
+    color: var(--color-accent);
+    font-weight: 700;
+    font-size: 0.9375rem;
+  }
+
+  .reservar-micro {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--color-ink-2);
+    font-size: 0.9375rem;
+  }
+
+  .reservar-micro :global(svg) {
+    color: var(--color-accent-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cal-skeleton span {
+      animation: none;
+    }
   }
 </style>

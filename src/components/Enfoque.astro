@@ -1,5 +1,7 @@
 ---
-import { ENFOQUE } from '../content/home';
+import Foto from './Foto.astro';
+import { ENFOQUE, FOTOS } from '../content/home';
+import amanecer from '../assets/stock/amanecer.jpg';
 ---
 
 <section id="enfoque" class="section band-white" aria-labelledby="enfoque-title">
@@ -12,16 +14,27 @@ import { ENFOQUE } from '../content/home';
     </div>
     <ol class="ideas">
       {ENFOQUE.ideas.map((idea, i) => (
-        <li class="idea card" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+        <li class="idea card" data-reveal="zoom" style={`--reveal-delay:${i * 80}ms`}>
           <p class="idea-label">Se suele pensar</p>
           <h3 class="h-card idea-myth">«{idea.mito}»</h3>
           <p class="idea-text">{idea.texto}</p>
         </li>
       ))}
     </ol>
-    <blockquote class="enfoque-quote" data-reveal>
-      <p>{ENFOQUE.destacado}</p>
-    </blockquote>
+    <div class="enfoque-banner" data-reveal="zoom">
+      <Foto
+        src={amanecer}
+        alt={FOTOS.amanecer}
+        sizes="(min-width: 1120px) 1120px, 100vw"
+        widths={[640, 960, 1280, 1600]}
+        parallax
+        position="50% 55%"
+        class="banner-img"
+      />
+      <blockquote class="enfoque-quote">
+        <p>{ENFOQUE.destacado}</p>
+      </blockquote>
+    </div>
   </div>
 </section>
 
@@ -69,11 +82,49 @@ import { ENFOQUE } from '../content/home';
     color: var(--color-ink-2);
   }
 
+  .enfoque-banner {
+    position: relative;
+    isolation: isolate;
+    margin-top: 40px;
+    min-height: 420px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .enfoque-banner :global(.banner-img) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+
+  .enfoque-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      0deg,
+      rgb(6 18 24 / 0.92) 8%,
+      rgb(6 18 24 / 0.45) 55%,
+      rgb(6 18 24 / 0.15)
+    );
+  }
+
   .enfoque-quote {
-    margin: 56px 0 0;
-    padding: 0 0 0 24px;
-    border-left: 4px solid var(--color-accent);
-    max-width: 860px;
+    margin: 0;
+    padding: 28px;
+    max-width: 820px;
+  }
+
+  @media (min-width: 768px) {
+    .enfoque-banner {
+      min-height: 480px;
+    }
+    .enfoque-quote {
+      padding: 48px;
+    }
   }
 
   .enfoque-quote p {
@@ -83,6 +134,7 @@ import { ENFOQUE } from '../content/home';
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.02em;
+    color: #fff;
     text-wrap: balance;
   }
 </style>

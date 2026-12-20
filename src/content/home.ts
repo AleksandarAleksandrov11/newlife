@@ -12,23 +12,15 @@ export const NAV = [
 ] as const;
 
 export const HERO = {
-  antetitulo: 'Salud · Mente · Cuerpo · Hábitos · Libertad',
   titulo: 'Tu nueva vida',
   tituloAcento: 'empieza hoy.',
   subtitulo:
     'Un programa online para dejar las adicciones y los malos hábitos, con acompañamiento real de principio a fin. No vas a estar solo.',
   garantias: ['20 minutos', 'Gratis', 'Sin compromiso', 'Confidencial'],
   secundario: { texto: 'Ver cómo funciona', href: '#como-funciona' },
-  imagenAlt: '',
+  chip: 'Primera llamada gratuita · 20 min',
+  pie: 'Fundador de New Life',
 } as const;
-
-export const CLAVES = [
-  { icono: 'globe', texto: '100 % online' },
-  { icono: 'route', texto: 'Programa personalizado' },
-  { icono: 'handshake', texto: 'Acompañamiento día a día' },
-  { icono: 'users', texto: 'Orientación para la familia' },
-  { icono: 'lock', texto: 'Confidencial' },
-] as const;
 
 export const RECONOCES = {
   titulo: 'Si has llegado hasta aquí, quizá ya lo has intentado casi todo.',
@@ -104,12 +96,14 @@ export const PROGRAMA = {
     },
   ],
   pilares: [
-    'Acompañamiento personalizado',
-    'Apoyo profesional continuo',
-    'Herramientas para una vida sin adicciones y con hábitos saludables',
+    { icono: 'handshake', titulo: 'Acompañamiento', texto: 'personalizado, de principio a fin' },
+    { icono: 'shield-check', titulo: 'Apoyo profesional', texto: 'continuo cuando hace falta' },
+    {
+      icono: 'sprout',
+      titulo: 'Herramientas',
+      texto: 'para una vida sin adicciones y con hábitos saludables',
+    },
   ],
-  // Sin precio: los planes se explican en la llamada.
-  planes: 'Los planes y las condiciones te los explico en la primera llamada.',
   // VALIDAR
   temas: 'Trabajamos adicciones y malos hábitos, como el alcohol, la cocaína y otras drogas.',
 } as const;
@@ -139,7 +133,6 @@ export const PASOS = {
         'Aprendes a disfrutar de una vida sin malos hábitos y a manejar lo que llegue sin recurrir a las sustancias.',
     },
   ],
-  nota: 'La duración es orientativa y se adapta a cada persona.',
 } as const;
 
 export const FAMILIA = {
@@ -197,4 +190,18 @@ export const FOOTER = {
     'New Life es un programa de acompañamiento, hábitos y crecimiento personal. No sustituye a la atención médica ni psicológica. Si tomas medicación o sigues un tratamiento, no lo dejes sin hablar con tu médico.',
   avisoEmergencia:
     'En una emergencia, llama al 112. Si tienes pensamientos de hacerte daño, llama al 024 (atención a la conducta suicida, gratuito y 24 horas).',
+} as const;
+
+export const FOTOS = {
+  ventana: 'Silueta de una persona sentada sola junto a una ventana, en penumbra',
+  agobio: 'Silueta de una persona con la cabeza apoyada en la mano junto a unas persianas',
+  amanecer: 'Silueta de una persona sobre una cima, mirando el amanecer',
+  cima: 'Silueta de una persona de pie sobre una roca con montañas al fondo',
+  familia: 'Dos personas caminando de la mano por un sendero al atardecer, vistas de espaldas',
+  espalda: 'Iván Millán, fundador de New Life, visto de espaldas con la camiseta del logo',
+} as const;
+
+export const CIERRE = {
+  titulo: 'El primer paso son 20 minutos.',
+  texto: 'Una llamada gratuita, sin compromiso, para conocernos.',
 } as const;

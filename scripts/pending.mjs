@@ -44,7 +44,7 @@ for await (const file of walk(SRC)) {
 }
 
 const fotos = await readdir(join(SRC, 'assets/fundador')).catch(() => []);
-const falta = ['retrato', 'antes', 'despues'].filter(
+const falta = ['retrato', 'espalda', 'antes', 'despues'].filter(
   (n) => !fotos.some((f) => new RegExp(`^${n}\\.(jpe?g|png|webp|avif)$`, 'i').test(f)),
 );
 

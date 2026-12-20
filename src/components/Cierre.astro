@@ -1,0 +1,37 @@
+---
+import CtaButton from './CtaButton.astro';
+import { CIERRE } from '../content/home';
+---
+
+<section class="cierre band-dark" aria-labelledby="cierre-title">
+  <div class="container-x cierre-in" data-reveal="zoom">
+    <h2 id="cierre-title" class="h-section">
+      {CIERRE.titulo}
+    </h2>
+    <p class="lead">{CIERRE.texto}</p>
+    <CtaButton lugar="cierre" />
+  </div>
+</section>
+
+<style>
+  .cierre {
+    padding-block: 72px;
+    text-align: center;
+  }
+
+  @media (min-width: 1024px) {
+    .cierre {
+      padding-block: 112px;
+    }
+  }
+
+  .cierre-in {
+    display: grid;
+    gap: 20px;
+    justify-items: center;
+  }
+
+  .cierre .lead {
+    margin: 0;
+  }
+</style>
