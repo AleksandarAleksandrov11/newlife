@@ -25,3 +25,4 @@ qa/.tmp/
 
 # build de comprobación de producción (tests)
 dist-prod/
+shots/
