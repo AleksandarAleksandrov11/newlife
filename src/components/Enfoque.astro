@@ -4,7 +4,8 @@ import { ENFOQUE, FOTOS } from '../content/home';
 import amanecer from '../assets/stock/amanecer.jpg';
 ---
 
-<section id="enfoque" class="section band-white" aria-labelledby="enfoque-title">
+<section id="enfoque" class="section band-white has-tex" aria-labelledby="enfoque-title">
+  <div class="tex tex-dots" aria-hidden="true"></div>
   <div class="container-x">
     <div class="section-head" data-reveal>
       <p class="eyebrow">Nuestro enfoque</p>
@@ -21,7 +22,7 @@ import amanecer from '../assets/stock/amanecer.jpg';
         </li>
       ))}
     </ol>
-    <div class="enfoque-banner" data-reveal="zoom">
+    <div class="enfoque-banner sd-clip">
       <Foto
         src={amanecer}
         alt={FOTOS.amanecer}

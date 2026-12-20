@@ -15,6 +15,7 @@ interface Props {
   parallax?: boolean;
   class?: string;
   position?: string;
+  quality?: number;
 }
 
 const {
@@ -26,6 +27,7 @@ const {
   parallax = false,
   class: className,
   position = 'center',
+  quality = 82,
 } = Astro.props;
 const usable = widths.filter((w) => w <= src.width);
 ---
@@ -37,6 +39,7 @@ const usable = widths.filter((w) => w <= src.width);
     formats={['avif', 'webp']}
     widths={usable.length ? usable : [src.width]}
     sizes={sizes}
+    quality={quality}
     loading={eager ? 'eager' : 'lazy'}
     decoding={eager ? 'sync' : 'async'}
     fetchpriority={eager ? 'high' : undefined}

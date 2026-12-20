@@ -2,37 +2,37 @@
   "mobile": {
     "median": {
       "scores": {
-        "performance": 100,
+        "performance": 99,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100,
         "agentic-browsing": 100
       },
       "metrics": {
-        "FCP": 951.3417,
-        "LCP": 1808.3417,
-        "TBT": 0,
+        "FCP": 1014.8227999999999,
+        "LCP": 2042.8228,
+        "TBT": 34,
         "CLS": 0,
-        "SI": 951.3417,
-        "bytes": 142089
+        "SI": 1014.8227999999999,
+        "bytes": 197224
       }
     },
     "runs": [
       {
         "scores": {
-          "performance": 100,
+          "performance": 99,
           "accessibility": 100,
           "best-practices": 100,
           "seo": 100,
           "agentic-browsing": 100
         },
         "metrics": {
-          "FCP": 951.3417,
-          "LCP": 1808.3417,
-          "TBT": 0,
+          "FCP": 1014.8227999999999,
+          "LCP": 2042.8228,
+          "TBT": 34,
           "CLS": 0,
-          "SI": 951.3417,
-          "bytes": 142089
+          "SI": 1014.8227999999999,
+          "bytes": 197224
         }
       }
     ]
@@ -47,12 +47,12 @@
         "agentic-browsing": 100
       },
       "metrics": {
-        "FCP": 242.711,
-        "LCP": 402.711,
+        "FCP": 260.9087,
+        "LCP": 427.90869999999995,
         "TBT": 0,
         "CLS": 0,
-        "SI": 253.3359253899307,
-        "bytes": 134977
+        "SI": 319.5301393123018,
+        "bytes": 184083
       }
     },
     "runs": [
@@ -65,12 +65,12 @@
           "agentic-browsing": 100
         },
         "metrics": {
-          "FCP": 242.711,
-          "LCP": 402.711,
+          "FCP": 260.9087,
+          "LCP": 427.90869999999995,
           "TBT": 0,
           "CLS": 0,
-          "SI": 253.3359253899307,
-          "bytes": 134977
+          "SI": 319.5301393123018,
+          "bytes": 184083
         }
       }
     ]

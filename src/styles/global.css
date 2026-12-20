@@ -508,3 +508,157 @@
     border: 1px solid CanvasText;
   }
 }
+
+/* ------------------------------------------------------------------------------------------------
+ * Texturas de fondo por sección (decorativas, sin imágenes: CSS puro y ligero).
+ * Se usan como capa absoluta `.tex` dentro de una sección con `position: relative`.
+ * ---------------------------------------------------------------------------------------------- */
+.has-tex {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.tex {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Puntos finos (fondos claros). */
+.tex-dots {
+  background-image: radial-gradient(rgb(11 26 34 / 0.09) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 80%);
+}
+
+/* Rejilla de líneas (fondos oscuros). */
+.tex-grid {
+  background-image:
+    linear-gradient(rgb(28 200 216 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(28 200 216 / 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 15%, transparent 75%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 15%, transparent 75%);
+}
+
+/* Halo de luz turquesa. */
+.tex-glow {
+  inset: auto;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(28 200 216 / 0.22), transparent);
+  filter: blur(30px);
+}
+
+/* Línea de pulso de marca, muy tenue, como marca de agua. */
+.tex-pulse {
+  inset: auto 0 0;
+  height: 140px;
+  color: var(--color-accent);
+  opacity: 0.14;
+}
+
+.tex-pulse svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Animaciones ligadas al scroll (CSS scroll-driven). Solo donde el navegador lo soporta y el
+ * usuario no ha pedido menos movimiento; en el resto, todo se ve quieto y completo.
+ * ---------------------------------------------------------------------------------------------- */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 3px;
+  background: var(--color-accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      display: block;
+      animation: sd-progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* Foto que se descubre al entrar en pantalla. */
+    .sd-clip {
+      animation: sd-clip linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    /* Capa decorativa que se desplaza con el scroll. */
+    .sd-drift {
+      animation: sd-drift linear both;
+      animation-timeline: view();
+    }
+
+    .sd-drift-x {
+      animation: sd-drift-x linear both;
+      animation-timeline: view();
+    }
+
+    /* Línea que se dibuja con el scroll. */
+    .sd-draw path {
+      stroke-dasharray: 1;
+      animation: sd-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 60%;
+    }
+  }
+}
+
+@keyframes sd-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes sd-clip {
+  from {
+    clip-path: inset(12% 8% 12% 8% round var(--radius));
+    scale: 1.04;
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--radius));
+    scale: 1;
+  }
+}
+
+@keyframes sd-drift {
+  from {
+    translate: 0 -60px;
+  }
+  to {
+    translate: 0 60px;
+  }
+}
+
+@keyframes sd-drift-x {
+  from {
+    translate: -80px 0;
+  }
+  to {
+    translate: 80px 0;
+  }
+}
+
+@keyframes sd-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

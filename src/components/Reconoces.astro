@@ -3,171 +3,169 @@ import CtaButton from './CtaButton.astro';
 import Foto from './Foto.astro';
 import { RECONOCES, FOTOS } from '../content/home';
 import ventana from '../assets/stock/suena-ventana.jpg';
-import agobio from '../assets/stock/suena-agobio.jpg';
 ---
 
-<section id="reconoces" class="section" aria-labelledby="reconoces-title">
-  <div class="container-x">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">¿Te suena?</p>
-      <h2 id="reconoces-title" class="h-section">
-        {RECONOCES.titulo}
-      </h2>
-      <p class="lead">{RECONOCES.intro}</p>
+<section
+  id="reconoces"
+  class="section band-dark reconoces has-tex"
+  aria-labelledby="reconoces-title"
+>
+  <div class="tex tex-grid" aria-hidden="true"></div>
+  <div class="tex tex-glow glow-a sd-drift" aria-hidden="true"></div>
+
+  <div class="container-x suena-grid">
+    <div class="suena-photo sd-clip">
+      <Foto
+        src={ventana}
+        alt={FOTOS.ventana}
+        sizes="(min-width: 1024px) 460px, 92vw"
+        widths={[480, 720, 960, 1280]}
+        position="50% 55%"
+      />
     </div>
 
-    <div class="suena-grid">
-      <div class="suena-photos" aria-hidden="false">
-        <div class="suena-main" data-reveal="left">
-          <Foto
-            src={ventana}
-            alt={FOTOS.ventana}
-            sizes="(min-width: 1024px) 480px, 92vw"
-            widths={[480, 720, 960]}
-            parallax
-            position="50% 60%"
-          />
-        </div>
-        <div class="suena-small" data-reveal="zoom" style="--reveal-delay:150ms">
-          <Foto
-            src={agobio}
-            alt={FOTOS.agobio}
-            sizes="(min-width: 1024px) 240px, 45vw"
-            widths={[360, 480, 720]}
-            position="50% 40%"
-          />
-        </div>
+    <div class="suena-copy">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">¿Te suena?</p>
+        <h2 id="reconoces-title" class="h-section">
+          {RECONOCES.titulo}
+        </h2>
+        <p class="lead">{RECONOCES.intro}</p>
       </div>
 
       <ul class="thoughts" aria-label="Pensamientos habituales antes de pedir ayuda">
         {RECONOCES.pensamientos.map((p, i) => (
-          <li
-            class="thought card"
-            data-reveal={i % 2 ? 'right' : 'left'}
-            style={`--reveal-delay:${i * 80}ms`}
-          >
+          <li class="thought" data-reveal="right" style={`--reveal-delay:${i * 70}ms`}>
             <span class="thought-mark" aria-hidden="true">
               “
             </span>
-            <p class="thought-text">{p}</p>
+            <p>{p}</p>
           </li>
         ))}
       </ul>
-    </div>
 
-    <div class="reconoces-close" data-reveal>
-      <p>{RECONOCES.cierre}</p>
-      <CtaButton lugar="reconoces" />
+      <div class="suena-close" data-reveal>
+        <p>{RECONOCES.cierre}</p>
+        <CtaButton lugar="reconoces" />
+      </div>
     </div>
   </div>
 </section>
 
 <style>
+  .reconoces {
+    background: var(--color-surface);
+  }
+
+  .glow-a {
+    top: 10%;
+    left: -220px;
+  }
+
   .suena-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-    align-items: stretch;
+    gap: 40px;
   }
 
   @media (min-width: 1024px) {
     .suena-grid {
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: 56px;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 72px;
+      align-items: stretch;
     }
   }
 
-  .suena-photos {
+  .suena-photo {
     position: relative;
-    min-height: 320px;
+    overflow: hidden;
+    border-radius: var(--radius);
+    aspect-ratio: 16 / 11;
+    border: 1px solid var(--color-line-dark);
   }
 
-  .suena-main {
-    width: 100%;
-    height: 100%;
-    min-height: 320px;
-    border-radius: var(--radius);
-    overflow: hidden;
-    aspect-ratio: 16 / 11;
+  .suena-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgb(11 27 36 / 0.6));
+    pointer-events: none;
   }
 
   @media (min-width: 1024px) {
-    .suena-main {
+    .suena-photo {
       aspect-ratio: auto;
-      min-height: 520px;
+      min-height: 560px;
+      position: sticky;
+      top: calc(var(--header-h) + 32px);
+      align-self: start;
+      height: calc(100svh - var(--header-h) - 96px);
+      max-height: 720px;
     }
   }
 
-  .suena-small {
-    position: absolute;
-    right: 14px;
-    bottom: -22px;
-    width: 38%;
-    max-width: 220px;
-    aspect-ratio: 4 / 5;
-    border: 5px solid var(--color-paper);
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 24px 50px -24px rgb(6 18 24 / 0.6);
+  .suena-copy .section-head {
+    margin-bottom: 32px;
   }
 
   .thoughts {
     display: grid;
-    gap: 14px;
+    gap: 12px;
     margin: 0;
     padding: 0;
     list-style: none;
-    align-content: center;
   }
 
   .thought {
     display: flex;
-    gap: 14px;
-    align-items: center;
-    padding: 20px 24px;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 18px 22px;
+    border: 1px solid var(--color-line-dark);
+    border-radius: 18px;
+    background: rgb(255 255 255 / 0.03);
+    transition:
+      border-color 0.3s var(--ease),
+      background-color 0.3s var(--ease);
   }
 
-  .thought:nth-child(even) {
-    margin-left: 0;
-  }
-
-  @media (min-width: 1024px) {
-    .thought:nth-child(even) {
-      margin-left: 36px;
-    }
+  .thought:hover {
+    border-color: rgb(28 200 216 / 0.45);
+    background: rgb(28 200 216 / 0.06);
   }
 
   .thought-mark {
     flex: none;
     font-family: var(--font-display);
-    font-size: 3rem;
+    font-size: 2.5rem;
     font-weight: 800;
-    line-height: 0.7;
-    padding-top: 14px;
+    line-height: 1;
+    height: 1.5rem;
     color: var(--color-accent);
   }
 
-  .thought-text {
+  .thought p {
     margin: 0;
     font-family: var(--font-display);
     font-size: 1.1875rem;
     font-weight: 600;
-    line-height: 1.35;
-    letter-spacing: -0.01em;
+    line-height: 1.4;
+    color: #fff;
   }
 
-  .reconoces-close {
+  .suena-close {
     display: grid;
     gap: 24px;
     justify-items: start;
-    max-width: 720px;
-    margin-top: 64px;
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--color-line-dark);
   }
 
-  .reconoces-close p {
+  .suena-close p {
     margin: 0;
-    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
-    line-height: 1.5;
-    font-weight: 500;
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    line-height: 1.55;
+    color: var(--color-light);
   }
 </style>

@@ -18,8 +18,6 @@ export const HERO = {
     'Un programa online para dejar las adicciones y los malos hábitos, con acompañamiento real de principio a fin. No vas a estar solo.',
   garantias: ['20 minutos', 'Gratis', 'Sin compromiso', 'Confidencial'],
   secundario: { texto: 'Ver cómo funciona', href: '#como-funciona' },
-  chip: 'Primera llamada gratuita · 20 min',
-  pie: 'Fundador de New Life',
 } as const;
 
 export const RECONOCES = {
@@ -194,11 +192,9 @@ export const FOOTER = {
 
 export const FOTOS = {
   ventana: 'Silueta de una persona sentada sola junto a una ventana, en penumbra',
-  agobio: 'Silueta de una persona con la cabeza apoyada en la mano junto a unas persianas',
   amanecer: 'Silueta de una persona sobre una cima, mirando el amanecer',
-  cima: 'Silueta de una persona de pie sobre una roca con montañas al fondo',
-  familia: 'Dos personas caminando de la mano por un sendero al atardecer, vistas de espaldas',
-  espalda: 'Iván Millán, fundador de New Life, visto de espaldas con la camiseta del logo',
+  familia: 'Una familia con dos niños, de espaldas y de la mano, mirando el mar en la orilla',
+  espalda: 'fundador de New Life, visto de espaldas con la camiseta del logo',
 } as const;
 
 export const CIERRE = {

@@ -129,3 +129,9 @@ salud con 112 y 024 en la FAQ y en el footer.
 
 Ver `PENDIENTES.md`. Lo principal: WebKit/iPhone real, retrato y fotos reales, testimonios reales
 con autorización, textos [VALIDAR], nombre visible del fundador, despliegue y dominio.
+
+## Segunda vuelta de diseño (diciembre 2026)
+
+- Hero a pantalla completa, sin etiquetas sobre la foto. Retrato reescalado ×2 en local (EDSR) y servido con calidad 90. Gemini no estaba disponible (cuota 0 de generación de imágenes).
+- Cada sección tiene su fondo: rejilla, puntos, halos o foto. Animaciones ligadas al scroll con CSS (`animation-timeline`): barra de progreso, fotos que se descubren, halos que se desplazan y la línea de pasos que se rellena. Con «reducir movimiento», o en navegadores sin soporte, todo queda quieto y completo.
+- Resultados en Chromium: 31/31 tests, revisión de enlaces con 990 comprobaciones y 0 problemas, axe sin infracciones. Lighthouse: móvil 99/100/100/100 (LCP 2,0 s), escritorio 100/100/100/100.

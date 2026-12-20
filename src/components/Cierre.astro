@@ -1,9 +1,21 @@
 ---
 import CtaButton from './CtaButton.astro';
+import Foto from './Foto.astro';
 import { CIERRE } from '../content/home';
+import cima from '../assets/stock/cima.jpg';
 ---
 
-<section class="cierre band-dark" aria-labelledby="cierre-title">
+<section class="cierre band-dark has-tex" aria-labelledby="cierre-title">
+  <div class="tex cierre-bg" aria-hidden="true">
+    <Foto
+      src={cima}
+      alt=""
+      sizes="100vw"
+      widths={[640, 960, 1280, 1600]}
+      parallax
+      position="50% 45%"
+    />
+  </div>
   <div class="container-x cierre-in" data-reveal="zoom">
     <h2 id="cierre-title" class="h-section">
       {CIERRE.titulo}
@@ -15,14 +27,29 @@ import { CIERRE } from '../content/home';
 
 <style>
   .cierre {
-    padding-block: 72px;
+    padding-block: 96px;
     text-align: center;
   }
 
   @media (min-width: 1024px) {
     .cierre {
-      padding-block: 112px;
+      padding-block: 160px;
     }
+  }
+
+  .cierre-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgb(6 18 24 / 0.55), rgb(6 18 24 / 0.88)),
+      linear-gradient(
+        180deg,
+        var(--color-night),
+        transparent 25%,
+        transparent 75%,
+        var(--color-night)
+      );
   }
 
   .cierre-in {
@@ -31,7 +58,13 @@ import { CIERRE } from '../content/home';
     justify-items: center;
   }
 
+  .cierre .h-section {
+    color: #fff;
+    text-wrap: balance;
+  }
+
   .cierre .lead {
     margin: 0;
+    color: var(--color-light);
   }
 </style>

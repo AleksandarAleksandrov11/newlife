@@ -1,0 +1,23 @@
+---
+/** Línea de pulso de la marca, decorativa. Con `draw` se dibuja al hacer scroll. */
+interface Props {
+  class?: string;
+  draw?: boolean;
+}
+const { class: className, draw = false } = Astro.props;
+---
+
+<div class:list={['tex tex-pulse', draw && 'sd-draw', className]} aria-hidden="true">
+  <svg viewBox="0 0 1200 140" preserveAspectRatio="none" focusable="false">
+    <path
+      pathLength="1"
+      d="M0 90 H470 L495 60 L525 120 L560 20 L595 105 L615 90 H1200"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      vector-effect="non-scaling-stroke"
+    ></path>
+  </svg>
+</div>

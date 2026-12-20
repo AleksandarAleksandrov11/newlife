@@ -19,9 +19,8 @@ Siluetas sin caras reconocibles. No se presentan como personas del programa.
 | Archivo | Fotógrafo/a | ID |
 | --- | --- | --- |
 | `src/assets/stock/suena-ventana.jpg` | Satyam Pathak | photo-1695893155131-5edd46be086c |
-| `src/assets/stock/suena-agobio.jpg` | Adam Custer | photo-1747276361323-0c9b1fe43109 |
 | `src/assets/stock/amanecer.jpg` | Julentto Photography | photo-1483444308400-fb9510501d23 |
 | `src/assets/stock/cima.jpg` | Stephen Cook | photo-1545154016-7fa269cce717 |
-| `src/assets/stock/familia.jpg` | S&B Vonlanthen | photo-1499441447888-c65ee875055e |
+| `src/assets/stock/familia.jpg` | Mehdi Benkaci | photo-1551954590-71c4b7e6b2c7 |
 
 Las fotos del fundador (`retrato.webp`, `espalda.webp`) las aporta el cliente.

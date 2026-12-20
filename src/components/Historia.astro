@@ -9,16 +9,17 @@ import { ESPALDA } from '../lib/fotos';
 const F = CONFIG.fundador;
 ---
 
-<section id="historia" class="section" aria-labelledby="historia-title">
+<section id="historia" class="section historia has-tex" aria-labelledby="historia-title">
+  <div class="tex tex-dots" aria-hidden="true"></div>
   <div class="container-x historia-grid">
-    <div class="historia-media" data-reveal="left">
+    <div class="historia-media">
       {ESPALDA && (
         <Foto
           src={ESPALDA}
-          alt={FOTOS.espalda}
+          alt={`${F.nombre}, ${FOTOS.espalda}`}
           sizes="(min-width: 1024px) 460px, (min-width: 640px) 70vw, 92vw"
           widths={[360, 540, 720, 960]}
-          class="retrato"
+          class="retrato sd-clip"
           position="50% 30%"
         />
       )}

@@ -11,7 +11,9 @@ import { RESERVAR } from '../content/home';
 const cal = CONFIG.calendario;
 ---
 
-<section id="reservar" class="section reservar" aria-labelledby="reservar-title">
+<section id="reservar" class="section reservar has-tex" aria-labelledby="reservar-title">
+  <div class="tex tex-dots" aria-hidden="true"></div>
+  <div class="tex tex-glow glow-r" aria-hidden="true"></div>
   <div class="container-x">
     <div class="reservar-head" data-reveal>
       <p class="eyebrow">Primera llamada</p>
@@ -122,6 +124,12 @@ const cal = CONFIG.calendario;
     }
   }
 
+  .glow-r {
+    left: 50%;
+    top: -260px;
+    translate: -50% 0;
+  }
+
   .reservar-head {
     display: grid;
     gap: 14px;
@@ -171,7 +179,7 @@ const cal = CONFIG.calendario;
   }
 
   .cal-bar-text {
-    flex: 1;
+    flex: 1 1 180px;
     min-width: 0;
   }
 
@@ -200,6 +208,7 @@ const cal = CONFIG.calendario;
   }
 
   .cal-external {
+    margin-left: auto;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -246,12 +255,13 @@ const cal = CONFIG.calendario;
 
   .cal-skeleton {
     position: absolute;
-    inset: 40px 6% auto;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    width: min(680px, 88%);
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 14px;
-    max-width: 640px;
-    margin-inline: auto;
+    gap: clamp(8px, 2vw, 18px);
     filter: blur(2px);
     opacity: 0.8;
   }

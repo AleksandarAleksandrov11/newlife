@@ -1,12 +1,12 @@
 ---
 import Icon, { type IconName } from './Icon.astro';
 import CtaButton from './CtaButton.astro';
-import Foto from './Foto.astro';
-import { PROGRAMA, FOTOS } from '../content/home';
-import cima from '../assets/stock/cima.jpg';
+import { PROGRAMA } from '../content/home';
 ---
 
-<section id="programa" class="section band-dark programa" aria-labelledby="programa-title">
+<section id="programa" class="section band-dark programa has-tex" aria-labelledby="programa-title">
+  <div class="tex tex-grid" aria-hidden="true"></div>
+  <div class="tex tex-glow glow-p sd-drift" aria-hidden="true"></div>
   <div class="container-x">
     <div class="section-head" data-reveal>
       <p class="eyebrow">El programa</p>
@@ -43,20 +43,15 @@ import cima from '../assets/stock/cima.jpg';
       <p class="programa-temas">{PROGRAMA.temas}</p>
       <CtaButton lugar="programa" />
     </div>
-    <div class="programa-foto" data-reveal="zoom" aria-hidden="false">
-      <Foto
-        src={cima}
-        alt={FOTOS.cima}
-        sizes="(min-width: 1120px) 1120px, 100vw"
-        widths={[640, 960, 1280, 1600]}
-        parallax
-        position="50% 50%"
-      />
-    </div>
   </div>
 </section>
 
 <style>
+  .glow-p {
+    right: -260px;
+    top: 20%;
+  }
+
   .incluye {
     display: grid;
     gap: 16px;
@@ -142,17 +137,6 @@ import cima from '../assets/stock/cima.jpg';
   .pilar span {
     color: var(--color-light-2);
     line-height: 1.45;
-  }
-
-  .programa-foto {
-    margin-top: 56px;
-    height: clamp(240px, 36vw, 420px);
-    border-radius: var(--radius);
-    overflow: hidden;
-  }
-
-  .programa-foto :global(.foto) {
-    height: 100%;
   }
 
   .programa-foot {
