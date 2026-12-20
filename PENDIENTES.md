@@ -20,3 +20,5 @@ validar, contenido de ejemplo y fotos que faltan).
 | Verificación de Google Search Console y Bing | Variables `PUBLIC_GSC_VERIFICATION` y `PUBLIC_BING_VERIFICATION` en Vercel | Cliente / quien gestione el dominio | Pendiente (alternativa: verificar por DNS) |
 | Dominio `newlifesalud.com` en Vercel (apex + `www` → apex) | Vercel → Settings → Domains | Quien gestione el DNS | Pendiente de comprobar |
 | Revisión legal de las políticas | `/aviso-legal`, `/privacidad`, `/cookies` | Asesoría del cliente | Recomendado, sobre todo por los datos de salud |
+| Prueba en WebKit / iPhone real (Safari e Instagram) | Toda la web, sobre todo el calendario y la barra móvil | Equipo | No se pudo hacer en el entorno de QA (WebKit no instalado). Ver `QA-REPORT.md` |
+| Despliegue en Vercel conectado a `main` | Vercel | Quien gestione Vercel | GitHub no muestra despliegues de Vercel en los commits: comprobar la conexión |
