@@ -100,7 +100,7 @@ export const CONFIG = {
 export const SEO = {
   title: 'New Life · Programa online para dejar las adicciones',
   description:
-    'Programa online personalizado para dejar las adicciones y los malos hábitos, con acompañamiento real y orientación familiar. Reserva tu primera llamada gratuita.',
+    'Programa online personalizado para dejar las adicciones y los malos hábitos, con acompañamiento real y orientación familiar. Reserva tu llamada gratuita.',
   ogAlt:
     'New Life. Tu nueva vida empieza hoy. Programa online para dejar las adicciones y los malos hábitos.',
 } as const;

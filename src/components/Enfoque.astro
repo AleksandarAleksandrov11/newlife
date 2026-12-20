@@ -28,7 +28,6 @@ import { ENFOQUE } from '../content/home';
 <style>
   .ideas {
     display: grid;
-    grid-auto-rows: 1fr;
     gap: 16px;
     margin: 0;
     padding: 0;
@@ -37,6 +36,7 @@ import { ENFOQUE } from '../content/home';
 
   @media (min-width: 900px) {
     .ideas {
+      grid-auto-rows: 1fr;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
     }

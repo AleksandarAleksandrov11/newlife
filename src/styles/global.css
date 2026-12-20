@@ -100,7 +100,6 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    scroll-padding-top: calc(var(--header-h) + 16px);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -119,6 +118,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    overflow-wrap: anywhere;
     overflow-x: clip;
   }
 
@@ -158,6 +158,12 @@
 
   [id] {
     scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+
+  /* Secciones: se esconde la mitad de su margen superior bajo la cabecera, así el título queda
+     cerca de la cabecera y no a mitad de pantalla. */
+  section[id] {
+    scroll-margin-top: calc(var(--header-h) - var(--section-y) * 0.5);
   }
 
   ::selection {

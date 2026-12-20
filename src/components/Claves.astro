@@ -25,7 +25,8 @@ import { CLAVES } from '../content/home';
 
   .claves-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Dos columnas en móvil; una sola si el texto se agranda (zoom de texto al 200 %). */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
     gap: 0;
     margin: 0;
     padding: 8px 0;
@@ -33,6 +34,7 @@ import { CLAVES } from '../content/home';
   }
 
   .clave {
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: 12px;

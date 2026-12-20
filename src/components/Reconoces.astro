@@ -32,7 +32,6 @@ import { RECONOCES } from '../content/home';
 <style>
   .thoughts {
     display: grid;
-    grid-auto-rows: 1fr;
     gap: 14px;
     margin: 0;
     padding: 0;
@@ -41,6 +40,7 @@ import { RECONOCES } from '../content/home';
 
   @media (min-width: 640px) {
     .thoughts {
+      grid-auto-rows: 1fr;
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }

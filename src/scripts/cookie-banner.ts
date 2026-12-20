@@ -64,6 +64,13 @@ document.addEventListener('click', (event) => {
 if (!getConsent()) show(false);
 else announce(false);
 
+// El alto cambia al cargar la fuente o al girar el móvil: se vuelve a publicar.
+if (banner && 'ResizeObserver' in window) {
+  new ResizeObserver(() => {
+    if (!banner.hidden) announce(true);
+  }).observe(banner);
+}
+
 window.addEventListener(
   'resize',
   () => {
