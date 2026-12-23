@@ -24,7 +24,7 @@ const EXTERNOS = [
   /^tel:(112|024)$/,
   /^mailto:New\.life\.oficial3@gmail\.com$/,
   /^https:\/\/wa\.me\/34694573802$/,
-  /^https:\/\/www\.instagram\.com\/(newlife\.oficial_|cesarmillan\.adicciones)\/$/,
+  /^https:\/\/www\.instagram\.com\/(newlife\.oficial_|ivan\.millan\.adicciones)\/$/,
   /^https:\/\/calendar\.app\.google\/291TSe6vczVoEZAn7$/,
   /^https:\/\/www\.aepd\.es$/,
   /^https:\/\/policies\.google\.com\/technologies\/cookies\?hl=es$/,

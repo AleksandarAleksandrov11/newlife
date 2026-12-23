@@ -58,8 +58,8 @@ export const CONFIG = {
   instagram: [
     { usuario: '@newlife.oficial_', url: 'https://www.instagram.com/newlife.oficial_/' },
     {
-      usuario: '@cesarmillan.adicciones',
-      url: 'https://www.instagram.com/cesarmillan.adicciones/',
+      usuario: '@ivan.millan.adicciones',
+      url: 'https://www.instagram.com/ivan.millan.adicciones/',
     },
   ],
 
